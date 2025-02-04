@@ -1,0 +1,33 @@
+2025-02-04 15:06:13,306 - INFO - Protocol uploaded succesfully (ID: None).
+2025-02-04 15:06:15,851 - INFO - Run created succesfully (ID: 3a6787e3-e498-493d-b0fb-39459faaa5c5).
+2025-02-04 15:06:17,334 - INFO - All custom labware definitions added.
+2025-02-04 15:06:24,518 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:06:30,766 - INFO - Run created succesfully (ID: fb04589e-e7ba-44ab-9ded-477257d36a90).
+2025-02-04 15:06:32,185 - INFO - All custom labware definitions added.
+2025-02-04 15:07:04,551 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:07:10,826 - INFO - Run created succesfully (ID: d75ca9ba-bb04-4bfa-b45d-80e3d76ac0cd).
+2025-02-04 15:07:12,267 - INFO - All custom labware definitions added.
+2025-02-04 15:08:33,719 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:08:39,967 - INFO - Run created succesfully (ID: 6c74cc12-784a-4ff2-9228-4f144939b1fe).
+2025-02-04 15:08:41,369 - INFO - All custom labware definitions added.
+2025-02-04 15:09:12,684 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:09:18,900 - INFO - Run created succesfully (ID: 3def3f65-282b-47bc-8424-106b831b54b8).
+2025-02-04 15:09:20,282 - INFO - All custom labware definitions added.
+2025-02-04 15:09:20,288 - ERROR - Configuration file not found at experiments/demo_derk/meta_data/layout.csv
+2025-02-04 15:10:19,518 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:10:25,875 - INFO - Run created succesfully (ID: 23442233-7bfb-4487-a6a6-dca6c68be4a9).
+2025-02-04 15:10:27,289 - INFO - All custom labware definitions added.
+2025-02-04 15:11:15,002 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:11:21,361 - INFO - Run created succesfully (ID: c3cb84eb-04e5-4b4d-8ab9-cb49d955af4b).
+2025-02-04 15:11:22,744 - INFO - All custom labware definitions added.
+2025-02-04 15:11:23,261 - INFO - Labware loaded successfully
+2025-02-04 15:11:27,378 - INFO - Pipettes loaded successfully
+2025-02-04 15:11:27,380 - INFO - Containers loaded successfully
+2025-02-04 15:12:12,235 - INFO - Protocol already uploaded, using existing protocol.
+2025-02-04 15:12:19,030 - INFO - Run created succesfully (ID: 25a7b43f-3517-47db-be18-a6a8a91e2eab).
+2025-02-04 15:12:20,450 - INFO - All custom labware definitions added.
+2025-02-04 15:12:20,942 - INFO - Labware loaded successfully
+2025-02-04 15:12:25,002 - INFO - Pipettes loaded successfully
+2025-02-04 15:12:25,002 - INFO - Containers loaded successfully
+2025-02-04 15:12:43,757 - INFO - Robot homed.
+2025-02-04 15:12:52,736 - INFO - right pipette (p1000_single_gen2) picked up tip from well A1 on tips P1000, 1.

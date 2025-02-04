@@ -3,9 +3,10 @@ import os
 
 from src.containers import *
 from src.pipette import Pipette
+from src.http_communications import Opentrons_http_api
 from utils.load_save_functions import load_settings, save_instances_to_csv
 from utils.logger import Logger
-from src.http_communications import Opentrons_http_api
+
 
 class Configuration:
     """
@@ -17,22 +18,24 @@ class Configuration:
 
         :param http_api: Opentrons_http_api instance.
         """
+
         settings = load_settings()
+        self.logger = Logger(
+            name="protocol",
+            file_path=f'experiments/{settings["EXPERIMENT_NAME"]}',
+        )
         self.settings = settings
         self.api = http_api
         self.LABWARE_DEFINITIONS_FOLDER = self.api.LABWARE_DEFINITIONS_FOLDER
         self.ROBOT_TYPE = settings["ROBOT_TYPE"]
-        self.FILE_PATH_CONFIG = f'experiments/{settings["EXPERIMENT_NAME"]}/meta_data/{settings["CONFIG_FILENAME"]}'
+        self.FILE_PATH_CONFIG = 'layout.csv'
         self.LAYOUT = self.load_config_file()
         self.RIGHT_PIPETTE_NAME = "p1000_single_gen2"
         self.LEFT_PIPETTE_NAME = "p20_single_gen2"
         self.RIGHT_PIPETTE_ID = None
         self.LEFT_PIPETTE_ID = None
         self.LABWARE = None
-        self.logger = Logger(
-            name="protocol",
-            file_path=f'experiments/{settings["EXPERIMENT_NAME"]}/meta_data',
-        )
+
 
     def load_config_file(self):
         """

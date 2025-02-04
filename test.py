@@ -10,3 +10,7 @@ pipettes = config.load_pipettes()
 containers = config.load_containers()
 right_pipette = pipettes["right"]
 left_pipette = pipettes["left"]
+
+#! executables
+api.home()
+right_pipette.pick_up_tip()

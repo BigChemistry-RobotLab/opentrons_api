@@ -72,7 +72,7 @@ class Opentrons_http_api:
         self.COMMANDS_URL = None
         self.logger = Logger(
             name="protocol",
-            file_path=f'experiments/{settings["EXPERIMENT_NAME"]}/meta_data',
+            file_path=f'experiments/{settings["EXPERIMENT_NAME"]}',
         )
         self.X_OFFSET = 0
         self.Y_OFFSET = 0

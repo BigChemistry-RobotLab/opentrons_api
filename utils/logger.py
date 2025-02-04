@@ -20,6 +20,9 @@ class Logger:
         self.settings = load_settings()
         self.name = name
         self.file_path = file_path
+        if not os.path.exists(os.path.dirname(self.file_path)): 
+            os.makedirs(os.path.dirname(self.file_path))
+
         self.logger = logging.getLogger(name)
         self.logger.setLevel(logging.INFO)
 

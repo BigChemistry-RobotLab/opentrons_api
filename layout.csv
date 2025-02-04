@@ -1,0 +1,6 @@
+﻿labware file,labware name,function,solution,concentration (mM),deck position,well,initial volume (mL)
+sarstedt_77_tiprack_1000ul,"tips P1000, 1",tips,,,1,,
+sarstedt10_96_tiprack_20ul,"tips P20, 1",tips,,,2,,
+3dprinted_15_tuberack_15000ul,tube rack 15 mL,source,water,pure,3,A1,10
+3dprinted_15_tuberack_15000ul,tube rack 15 mL,source,phenol red,10,3,A2,10
+greinerblackwalls_96_wellplate_392ul,plate 1,destination,,,6,,
