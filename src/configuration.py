@@ -154,18 +154,6 @@ class Configuration:
                 "plate": PlateWell
             }
             for i, function in enumerate(layout["function"]):
-
-                if function == "drop_stage":
-                    labware_name = layout.loc[i, "labware name"]
-                    labware_info = self.LABWARE[labware_name]
-                    location = labware_info["location"]
-                    containers[labware_name] = DropStage(labware_info=labware_info)
-                elif function == "light_holder":
-                    labware_name = layout.loc[i, "labware name"]
-                    labware_info = self.LABWARE[labware_name]
-                    location = labware_info["location"]
-                    containers[labware_name] = LightHolder(labware_info=labware_info)
-
                 if function == "container":
                     labware_name = layout.loc[i, "labware name"]
                     name_solution = layout.loc[i, "solution"]
@@ -183,6 +171,8 @@ class Configuration:
                         solution_name=name_solution,
                         concentration=concentration,
                     )
+                else:
+                    pass
 
             self.logger.info("Containers loaded successfully")
             return containers
