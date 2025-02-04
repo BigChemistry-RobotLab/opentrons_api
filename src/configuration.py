@@ -29,7 +29,7 @@ class Configuration:
         self.LABWARE_DEFINITIONS_FOLDER = self.api.LABWARE_DEFINITIONS_FOLDER
         self.ROBOT_TYPE = settings["ROBOT_TYPE"]
         self.FILE_PATH_CONFIG = 'layout.csv'
-        self.LAYOUT = self.load_config_file()
+        self.LAYOUT = self._load_config_file()
         self.RIGHT_PIPETTE_NAME = "p1000_single_gen2"
         self.LEFT_PIPETTE_NAME = "p20_single_gen2"
         self.RIGHT_PIPETTE_ID = None
@@ -37,7 +37,7 @@ class Configuration:
         self.LABWARE = None
 
 
-    def load_config_file(self):
+    def _load_config_file(self):
         """
         Load config file (csv)
         """

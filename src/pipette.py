@@ -115,7 +115,6 @@ class Pipette:
         Logs an error if the pipette already has a tip or if the specified well is out of index for the tip rack.
         Logs an info message upon successfully picking up a tip.
         """
-
         if self.has_tip:
             self.protocol_logger.error(
                 f"Could not pick up tip as {self.MOUNT} pipette ({self.PIPETTE_NAME}) already has one!"
