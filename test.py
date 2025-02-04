@@ -13,4 +13,5 @@ left_pipette = pipettes["left"]
 
 #! executables
 api.home()
-# right_pipette.pick_up_tip()
+right_pipette.pick_up_tip()
+right_pipette.drop_tip()

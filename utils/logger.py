@@ -20,8 +20,6 @@ class Logger:
         self.settings = load_settings()
         self.name = name
         self.file_path = file_path
-        print(self.file_path)
-        print(os.path.dirname(self.file_path))
         if not os.path.exists(self.file_path):
             os.makedirs(self.file_path)
 

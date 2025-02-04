@@ -93,11 +93,11 @@ class Pipette:
         # set max volume and offset calibration
         if self.PIPETTE_NAME == "p20_single_gen2":
             self.MAX_VOLUME = 20
-            self.OFFSET = dict(x=-1.2, y=0.6, z=0)  # TODO settings?
+            self.OFFSET = dict(x=-0.6, y=1.1, z=0.6)  # TODO settings?
 
         elif self.PIPETTE_NAME == "p1000_single_gen2":
             self.MAX_VOLUME = 1000
-            self.OFFSET = dict(x=-0.4, y=1, z=0)  # TODO settings?
+            self.OFFSET = dict(x=.1, y=.9, z=0)  # TODO settings?
 
         else:
             self.protocol_logger.error("Pipette name not recognised!")
@@ -136,7 +136,7 @@ class Pipette:
         self.has_tip = True
         self.well_index += 1
         self.protocol_logger.info(
-            f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) picked up tip from well {self.ORDERING[self.well_index - 1]} on {self.TIPS_INFO['labware_name']}."
+            f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) picked up tip from well {well} on {self.TIPS_INFO['labware_name']}."
         )
 
     def drop_tip(self, return_tip=False):
