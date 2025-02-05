@@ -343,12 +343,13 @@ class PlateWell(Container):
         self,
         labware_info: dict,
         well: str,
-        initial_volume_mL: float,
-        solution_name: str,
-        concentration: any,
+        initial_volume_mL: float = 0,
+        solution_name: str = "empty",	
+        concentration: any = "pure",
     ):
         """
         Initialize a container object.
+        
         Args:
             labware_info (dict): Information about the labware.
             well (str): The well identifier.
