@@ -1,5 +1,6 @@
 import pandas as pd
 import os
+import math
 
 from src.containers import *
 from src.pipette import Pipette
@@ -154,15 +155,23 @@ class Configuration:
                 "plate": PlateWell
             }
             for i, function in enumerate(layout["function"]):
-                if function == "container":
-                    labware_name = layout.loc[i, "labware name"]
-                    name_solution = layout.loc[i, "solution"]
-                    concentration = layout.loc[i, "concentration (mM)"]
-                    labware_info = self.LABWARE[labware_name]
+                labware_name = layout.loc[i, "labware name"]
+                name_solution = layout.loc[i, "solution"]
+                concentration = layout.loc[i, "concentration (mM)"]
+                labware_info = self.LABWARE[labware_name]
+                location = labware_info["location"]
+
+                if "plate" in labware_name and math.isnan(name_solution):
+                    for well in labware_info["ordering"]:
+                        well_id = f"{location}{well}"
+                        containers[well_id] = PlateWell(
+                            labware_info=labware_info,
+                            well=well,
+                        )
+                elif function == "container":
                     well = layout.loc[i, "well"]
                     initial_volume = layout.loc[i, "initial volume (mL)"]
                     container_class = labware_mapping.get(labware_name)
-                    location = labware_info["location"]
                     well_id = f"{location}{well}"
                     containers[well_id] = container_class(
                         labware_info=labware_info,

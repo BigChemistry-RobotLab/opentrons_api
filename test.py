@@ -11,7 +11,8 @@ containers = config.load_containers()
 right_pipette = pipettes["right"]
 left_pipette = pipettes["left"]
 
+print(containers)
 #! executables
-api.home()
-right_pipette.pick_up_tip()
-right_pipette.drop_tip()
+# api.home()
+# right_pipette.pick_up_tip()
+# right_pipette.drop_tip()
