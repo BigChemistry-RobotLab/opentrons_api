@@ -381,7 +381,10 @@ class PlateWell(Container):
         Returns:
             float: The updated height of the liquid in millimeters.
         """
-        self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
+        # self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
+        # self.height_mm is set to a constant value of 0.6 mm so it doesnt aspirate air.
+        # The main function is to not submerge the tip into the liquid, but this is not a valid concern
+        # with 96 wells plates
+        self.height_mm = 2
+        
         return self.height_mm
-
-

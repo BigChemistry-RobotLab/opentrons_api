@@ -1,0 +1,10 @@
+2025-02-05 15:02:54,095 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-06 14:31:41,663 - INFO - Container: Dispensed 150 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-06 14:35:14,178 - INFO - Container: Dispensed 150 uL into this container from source A3 of tube rack 15 mL (3A3) containing methylene blue
+2025-02-12 13:27:54,968 - INFO - Container: Dispensed 25 uL into this container from source H1 of plate 1 (6H1) containing empty
+2025-02-12 13:27:55,667 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:27:56,183 - INFO - Container: Dispensed 25 uL into this container from source H1 of plate 1 (6H1) containing empty
+2025-02-12 14:57:24,764 - INFO - Container: Dispensed 40 uL into this container from source H1 of plate 1 (6H1) containing empty
+2025-02-12 14:57:25,623 - INFO - Container: Aspirated 40 uL from this container with content empty
+2025-02-12 14:57:26,303 - INFO - Container: Dispensed 40 uL into this container from source H1 of plate 1 (6H1) containing empty
+2025-02-12 15:01:44,209 - INFO - Container: Aspirated 50 uL from this container with content empty

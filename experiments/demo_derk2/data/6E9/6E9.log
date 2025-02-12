@@ -1,0 +1,5 @@
+2025-02-05 15:02:54,233 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-12 13:32:20,146 - INFO - Container: Dispensed 25 uL into this container from source E9 of plate 1 (6E9) containing empty
+2025-02-12 13:32:20,847 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:32:21,380 - INFO - Container: Dispensed 25 uL into this container from source E9 of plate 1 (6E9) containing empty
+2025-02-12 13:32:24,551 - INFO - Container: Dispensed 150 uL into this container from source E8 of plate 1 (6E8) containing empty

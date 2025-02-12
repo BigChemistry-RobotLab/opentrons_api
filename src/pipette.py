@@ -314,8 +314,10 @@ class Pipette:
         if mix and (mix_order == "after" or mix_order == "both"):
             self.mixing(container=destination, mix=mix)
         if blow_out:
-            self.blow_out(container=destination)
+            self.blow_out(container=destination)        # TODO Change so it goes slightly up before blowout
+        
         if touch_tip:
+
             self.touch_tip(container=destination)
 
         # update information
@@ -434,8 +436,8 @@ class Pipette:
             well=container.WELL,
             offset=initial_offset,
         )
-        radius = container.WELL_DIAMETER / 2
-        radius = radius * 0.9  # safety TODO fix
+        radius = container.WELL_DIAMETER / 2            
+        radius = radius * 0.9  # safety TODO fix TODO What is this? can this be used to move tip up slightly?
         for n in range(repeat):
             for i in range(4):
                 offset = (

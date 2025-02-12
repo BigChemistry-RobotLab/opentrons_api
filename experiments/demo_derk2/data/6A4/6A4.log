@@ -1,0 +1,9 @@
+2025-02-05 10:32:09,873 - INFO - Container: Dispensed 25 uL into this container from source A4 of plate 1 (6A4) containing empty
+2025-02-05 10:32:10,686 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-05 13:07:26,695 - INFO - Container: Dispensed 100 uL into this container from source A3 of plate 1 (6A3) containing water
+2025-02-05 13:15:35,948 - INFO - Container: Dispensed 100 uL into this container from source A3 of plate 1 (6A3) containing water
+2025-02-05 15:02:54,131 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-05 15:08:13,453 - INFO - Container: Dispensed 25 uL into this container from source A4 of plate 1 (6A4) containing empty
+2025-02-05 15:08:14,293 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-05 15:08:14,925 - INFO - Container: Dispensed 25 uL into this container from source A4 of plate 1 (6A4) containing empty
+2025-02-05 15:08:17,109 - INFO - Container: Dispensed 50 uL into this container from source A3 of plate 1 (6A3) containing phenol red

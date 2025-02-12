@@ -1,0 +1,18 @@
+2025-02-05 15:02:54,088 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-06 14:25:50,247 - INFO - Container: Dispensed 150 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-06 14:34:13,430 - INFO - Container: Dispensed 100 uL into this container from source A2 of tube rack 15 mL (3A2) containing phenol red
+2025-02-06 14:35:53,462 - INFO - Container: Dispensed 50 uL into this container from source A3 of tube rack 15 mL (3A3) containing methylene blue
+2025-02-12 13:30:23,336 - INFO - Container: Dispensed 25 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 13:30:24,023 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:30:24,535 - INFO - Container: Dispensed 25 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 14:58:06,375 - INFO - Container: Dispensed 40 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 14:58:07,233 - INFO - Container: Aspirated 40 uL from this container with content empty
+2025-02-12 14:58:07,923 - INFO - Container: Dispensed 40 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 14:58:11,013 - INFO - Container: Dispensed 150 uL into this container from source F1 of plate 1 (6F1) containing empty
+2025-02-12 14:58:15,010 - INFO - Container: Aspirated 40 uL from this container with content empty
+2025-02-12 14:58:15,677 - INFO - Container: Dispensed 40 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 14:58:16,525 - INFO - Container: Aspirated 40 uL from this container with content empty
+2025-02-12 14:58:17,183 - INFO - Container: Dispensed 40 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 14:58:19,224 - INFO - Container: Aspirated 150 uL from this container with content empty
+2025-02-12 15:01:50,679 - INFO - Container: Dispensed 50 uL into this container from source F1 of plate 1 (6F1) containing empty
+2025-02-12 15:01:51,629 - INFO - Container: Aspirated 50 uL from this container with content empty

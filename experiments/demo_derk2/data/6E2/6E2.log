@@ -1,0 +1,13 @@
+2025-02-05 15:02:54,106 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-06 13:23:16,213 - INFO - Dispensed 100 uL into 6E2. New volume: 0.1 mL.
+2025-02-06 13:23:16,213 - INFO - Updated concentration in 6E2: {'Pure': 1.0}
+2025-02-06 14:26:04,848 - INFO - Container: Dispensed 150 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-12 13:30:30,283 - INFO - Container: Dispensed 25 uL into this container from source E2 of plate 1 (6E2) containing empty
+2025-02-12 13:30:31,020 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:30:31,532 - INFO - Container: Dispensed 25 uL into this container from source E2 of plate 1 (6E2) containing empty
+2025-02-12 13:30:34,582 - INFO - Container: Dispensed 150 uL into this container from source E1 of plate 1 (6E1) containing empty
+2025-02-12 13:30:38,398 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:30:38,924 - INFO - Container: Dispensed 25 uL into this container from source E2 of plate 1 (6E2) containing empty
+2025-02-12 13:30:39,630 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:30:40,130 - INFO - Container: Dispensed 25 uL into this container from source E2 of plate 1 (6E2) containing empty
+2025-02-12 13:30:42,296 - INFO - Container: Aspirated 150 uL from this container with content empty

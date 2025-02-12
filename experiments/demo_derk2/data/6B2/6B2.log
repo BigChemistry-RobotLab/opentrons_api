@@ -1,0 +1,20 @@
+2025-02-05 10:18:21,753 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 10:54:46,033 - INFO - Container: Dispensed 100 uL into this container from source A3 of tube rack 15 mL (3A3) containing methylene blue
+2025-02-05 13:01:29,246 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 13:07:53,226 - INFO - Container: Dispensed 100 uL into this container from source B1 of plate 1 (6B1) containing water
+2025-02-05 13:07:54,880 - INFO - Container: Aspirated 100 uL from this container with content water
+2025-02-05 13:31:52,901 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 13:41:33,438 - INFO - Container: Aspirated 50 uL from this container with content water
+2025-02-05 13:42:18,528 - INFO - Container: Aspirated 50 uL from this container with content water
+2025-02-05 15:02:54,101 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-05 15:05:03,042 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 15:08:48,378 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 15:08:49,011 - INFO - Container: Dispensed 25 uL into this container from source B2 of plate 1 (6B2) containing water
+2025-02-05 15:08:49,827 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 15:08:50,476 - INFO - Container: Dispensed 25 uL into this container from source B2 of plate 1 (6B2) containing water
+2025-02-05 15:08:52,676 - INFO - Container: Dispensed 50 uL into this container from source B1 of plate 1 (6B1) containing methylene blue
+2025-02-05 15:08:54,609 - INFO - Container: Aspirated 25 uL from this container with content methylene blue
+2025-02-05 15:08:55,225 - INFO - Container: Dispensed 25 uL into this container from source B2 of plate 1 (6B2) containing methylene blue
+2025-02-05 15:08:56,009 - INFO - Container: Aspirated 25 uL from this container with content methylene blue
+2025-02-05 15:08:56,677 - INFO - Container: Dispensed 25 uL into this container from source B2 of plate 1 (6B2) containing methylene blue
+2025-02-05 15:08:58,776 - INFO - Container: Aspirated 50 uL from this container with content methylene blue

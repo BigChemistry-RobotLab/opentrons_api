@@ -1,0 +1,7 @@
+2025-02-05 13:41:29,724 - INFO - Container: Dispensed 50 uL into this container from source B3 of plate 1 (6B3) containing water
+2025-02-05 13:42:14,858 - INFO - Container: Dispensed 50 uL into this container from source B3 of plate 1 (6B3) containing water
+2025-02-05 15:02:54,131 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-05 15:10:13,920 - INFO - Container: Dispensed 25 uL into this container from source C4 of plate 1 (6C4) containing empty
+2025-02-05 15:10:14,786 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-05 15:10:15,402 - INFO - Container: Dispensed 25 uL into this container from source C4 of plate 1 (6C4) containing empty
+2025-02-05 15:10:17,502 - INFO - Container: Dispensed 50 uL into this container from source C3 of plate 1 (6C3) containing methylene blue

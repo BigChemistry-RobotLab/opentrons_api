@@ -1,0 +1,82 @@
+2025-02-05 10:02:05,099 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing empty
+2025-02-05 10:03:07,495 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing empty
+2025-02-05 10:13:44,934 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing empty
+2025-02-05 10:14:20,934 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing empty
+2025-02-05 10:17:45,207 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 10:27:30,562 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 10:27:31,162 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing water
+2025-02-05 10:27:31,962 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 10:27:32,585 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing water
+2025-02-05 10:27:33,394 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 10:27:34,011 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing water
+2025-02-05 10:27:36,048 - INFO - Container: Dispensed 50 uL into this container from source A1 of plate 1 (6A1) containing phenol red
+2025-02-05 10:27:37,810 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:27:38,458 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:27:39,285 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:27:39,887 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:27:40,685 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:27:41,276 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:27:43,391 - INFO - Container: Aspirated 50 uL from this container with content phenol red
+2025-02-05 10:28:44,520 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:45,143 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:45,971 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:46,593 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:47,410 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:48,015 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:50,069 - INFO - Container: Dispensed 50 uL into this container from source A1 of plate 1 (6A1) containing phenol red
+2025-02-05 10:28:51,835 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:52,453 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:53,239 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:53,856 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:54,654 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:28:55,235 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:28:57,234 - INFO - Container: Aspirated 50 uL from this container with content phenol red
+2025-02-05 10:31:39,313 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:39,963 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:40,784 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:41,380 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:42,196 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:42,829 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:44,929 - INFO - Container: Dispensed 50 uL into this container from source A1 of plate 1 (6A1) containing phenol red
+2025-02-05 10:31:46,694 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:47,293 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:48,093 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:48,712 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:49,529 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:31:50,133 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:31:52,158 - INFO - Container: Aspirated 50 uL from this container with content phenol red
+2025-02-05 10:34:43,113 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:43,752 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:44,553 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:45,153 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:45,953 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:46,552 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:48,751 - INFO - Container: Dispensed 50 uL into this container from source A1 of plate 1 (6A1) containing phenol red
+2025-02-05 10:34:50,500 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:51,101 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:51,951 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:52,683 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:53,487 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 10:34:54,100 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 10:34:56,116 - INFO - Container: Aspirated 50 uL from this container with content phenol red
+2025-02-05 10:42:34,983 - INFO - Container: Aspirated 50 uL from this container with content phenol red
+2025-02-05 10:54:22,237 - INFO - Container: Dispensed 100 uL into this container from source A3 of tube rack 15 mL (3A3) containing methylene blue
+2025-02-05 13:01:07,837 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 13:07:19,330 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing water
+2025-02-05 13:07:20,997 - INFO - Container: Aspirated 100 uL from this container with content water
+2025-02-05 13:15:28,638 - INFO - Container: Dispensed 100 uL into this container from source A1 of plate 1 (6A1) containing water
+2025-02-05 13:15:30,302 - INFO - Container: Aspirated 100 uL from this container with content water
+2025-02-05 13:31:16,923 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 14:15:11,839 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 15:02:54,099 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-05 15:04:26,951 - INFO - Container: Dispensed 100 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-05 15:07:48,295 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 15:07:48,900 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing water
+2025-02-05 15:07:49,694 - INFO - Container: Aspirated 25 uL from this container with content water
+2025-02-05 15:07:50,346 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing water
+2025-02-05 15:07:52,427 - INFO - Container: Dispensed 50 uL into this container from source A1 of plate 1 (6A1) containing phenol red
+2025-02-05 15:07:54,276 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 15:07:54,896 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 15:07:55,692 - INFO - Container: Aspirated 25 uL from this container with content phenol red
+2025-02-05 15:07:56,292 - INFO - Container: Dispensed 25 uL into this container from source A2 of plate 1 (6A2) containing phenol red
+2025-02-05 15:07:58,359 - INFO - Container: Aspirated 50 uL from this container with content phenol red

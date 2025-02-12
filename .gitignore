@@ -4,3 +4,4 @@
 *.png
 experiments/*/*.json
 experiments/*/*.log
+experiments/*/*/*/*.log

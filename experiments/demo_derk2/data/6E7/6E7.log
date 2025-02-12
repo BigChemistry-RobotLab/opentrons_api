@@ -1,0 +1,11 @@
+2025-02-05 15:02:54,200 - WARNING - Initial height is 0, setting to 2 mm
+2025-02-06 14:27:17,648 - INFO - Container: Dispensed 150 uL into this container from source A1 of tube rack 15 mL (3A1) containing water
+2025-02-12 13:31:48,873 - INFO - Container: Dispensed 25 uL into this container from source E7 of plate 1 (6E7) containing empty
+2025-02-12 13:31:49,590 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:31:50,124 - INFO - Container: Dispensed 25 uL into this container from source E7 of plate 1 (6E7) containing empty
+2025-02-12 13:31:53,194 - INFO - Container: Dispensed 150 uL into this container from source E6 of plate 1 (6E6) containing empty
+2025-02-12 13:31:57,028 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:31:57,541 - INFO - Container: Dispensed 25 uL into this container from source E7 of plate 1 (6E7) containing empty
+2025-02-12 13:31:58,242 - INFO - Container: Aspirated 25 uL from this container with content empty
+2025-02-12 13:31:58,742 - INFO - Container: Dispensed 25 uL into this container from source E7 of plate 1 (6E7) containing empty
+2025-02-12 13:32:00,820 - INFO - Container: Aspirated 150 uL from this container with content empty
