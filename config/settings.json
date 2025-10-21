@@ -1,0 +1,19 @@
+{
+    "ROBOT_IP": "169.254.246.22",
+    "ROBOT_TYPE": "OT2",
+    "LEFT_PIPETTE_NAME": "p20_single_gen2",
+    "RIGHT_PIPETTE_NAME": "p300_single_gen2",
+    "LEFT_PIPETTE_OFFSET": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    },
+    "RIGHT_PIPETTE_OFFSET": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    },
+    "CONFIG_FILEPATH": "config/layout_example.csv",
+    "OUTPUT_FOLDER": "examples",
+    "CUSTOM_LABWARE_FOLDER": "config/custom_labware"
+}

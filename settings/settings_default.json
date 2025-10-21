@@ -1,6 +1,0 @@
-{
-    "ROBOT_IP": "169.254.164.30",
-    "ROBOT_TYPE": "OT2",
-    "EXPERIMENT_NAME": "demo_derk",
-    "UPLOAD_FOLDER": "/var/lib/jupyter/notebooks"
-}

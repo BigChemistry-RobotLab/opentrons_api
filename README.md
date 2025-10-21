@@ -1,4 +1,4 @@
 # opentrons_wrapped
-Custom wrapper for opentrons, using atomic http commands.
+Opentrons API for the Big Chemistry consortium. This API is based on atomic HTTP commands, sent to your Opentrons.  
 
 
