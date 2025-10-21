@@ -7,22 +7,20 @@ import os
 ## Custom code
 from src.opentrons.containers import *
 from src.opentrons.pipette import Pipette
-from src.utils.load_save_functions import load_settings
 from src.utils.logger import Logger
-from src.opentrons.http_api import OpentronsAPI
+from src.opentrons.http_api import HttpAPI
 
 
 class Config:
-    def __init__(self, opentrons_api: OpentronsAPI):
-        settings = load_settings()
+    def __init__(self, settings: dict, http_api: HttpAPI):
+        self.http_api = http_api
         self.settings = settings
-        self.opentrons_api = opentrons_api
-        self.LABWARE_DEFINITIONS_FOLDER = self.opentrons_api.LABWARE_DEFINITIONS_FOLDER
-        self.ROBOT_TYPE = settings["ROBOT_TYPE"]
-        self.FILE_PATH_CONFIG = f'experiments/{settings["EXPERIMENT_NAME"]}/meta_data/{settings["CONFIG_FILENAME"]}'
+        self.LABWARE_DEFINITIONS_FOLDER = self.http_api.LABWARE_DEFINITIONS_FOLDER
+        self.ROBOT_TYPE = self.settings["ROBOT_TYPE"]
+        self.FILE_PATH_CONFIG = self.settings["CONFIG_FILEPATH"]
         self.LAYOUT = self._load_config_file()
-        self.RIGHT_PIPETTE_NAME = settings["RIGHT_PIPETTE_NAME"]
-        self.LEFT_PIPETTE_NAME = settings["LEFT_PIPETTE_NAME"]
+        self.RIGHT_PIPETTE_NAME = self.settings["RIGHT_PIPETTE_NAME"]
+        self.LEFT_PIPETTE_NAME = self.settings["LEFT_PIPETTE_NAME"]
         self.RIGHT_PIPETTE_ID = None
         self.LEFT_PIPETTE_ID = None
         self.LABWARE = None
@@ -34,11 +32,11 @@ class Config:
 
     def load_pipettes(self):
         try:
-            self.RIGHT_PIPETTE_ID = self.opentrons_api.load_pipette(
+            self.RIGHT_PIPETTE_ID = self.http_api.load_pipette(
                 name=self.RIGHT_PIPETTE_NAME, mount="right"
             )
             right_pipette = Pipette(
-                opentrons_api=self.opentrons_api,
+                opentrons_api=self.http_api,
                 mount="right",
                 pipette_name=self.RIGHT_PIPETTE_NAME,
                 pipette_id=self.RIGHT_PIPETTE_ID,
@@ -46,11 +44,11 @@ class Config:
                 containers=self.CONTAINERS,
             )
 
-            self.LEFT_PIPETTE_ID = self.opentrons_api.load_pipette(
+            self.LEFT_PIPETTE_ID = self.http_api.load_pipette(
                 name=self.LEFT_PIPETTE_NAME, mount="left"
             )
             left_pipette = Pipette(
-                opentrons_api=self.opentrons_api,
+                opentrons_api=self.http_api,
                 mount="left",
                 pipette_name=self.LEFT_PIPETTE_NAME,
                 pipette_id=self.LEFT_PIPETTE_ID,
@@ -84,7 +82,7 @@ class Config:
                 # check if labware is custom
                 custom_labware = self._check_if_custom_labware(labware_file)
 
-                labware_info = self.opentrons_api.load_labware(
+                labware_info = self.http_api.load_labware(
                     labware_name=labware_name,
                     labware_file=labware_file,
                     location=position,
@@ -113,16 +111,17 @@ class Config:
                 well = layout.loc[i, "well"]
                 initial_volume = layout.loc[i, "initial volume (mL)"]
 
-                if function == "drop_stage":
-                    containers[labware_name] = DropStage(labware_info=labware_info)
+                #TODO specific to pendant drop
+                # if function == "drop_stage":
+                #     containers[labware_name] = DropStage(labware_info=labware_info)
 
-                elif function == "light_holder":
-                    containers[labware_name] = LightHolder(labware_info=labware_info)
+                # elif function == "light_holder":
+                #     containers[labware_name] = LightHolder(labware_info=labware_info)
 
-                elif function == "sponge":
-                    containers[labware_name] = Sponge(labware_info=labware_info)
+                # elif function == "sponge":
+                #     containers[labware_name] = Sponge(labware_info=labware_info)
 
-                elif function == "container":
+                if function == "container":
                     container_class = self._find_type(labware_name=labware_name)
                     if container_class:
                         well_id = f"{location}{well}"
@@ -191,7 +190,8 @@ class Config:
                 tips_info[labware_name] = self.LABWARE[labware_name]
         return tips_info
 
-    def _find_needle_info(self, key_word: str):
-        for labware_name in self.LABWARE.keys():
-            if key_word in labware_name:
-                return self.LABWARE[labware_name]
+    # #TODO pendant drop
+    # def _find_needle_info(self, key_word: str):
+    #     for labware_name in self.LABWARE.keys():
+    #         if key_word in labware_name:
+    #             return self.LABWARE[labware_name]

@@ -5,7 +5,7 @@ import numpy as np
 import os
 
 ## Custom code
-from utils.logger import Logger
+from src.utils.logger import Logger
 
 
 class Container:
