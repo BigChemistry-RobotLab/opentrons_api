@@ -193,3 +193,65 @@
 2025-10-22 11:47:22,029 - INFO - Containers loaded successfully.
 2025-10-22 11:47:25,764 - INFO - Pipettes loaded successfully.
 2025-10-22 11:47:25,784 - INFO - saved final state containers to a csv file.
+2025-10-22 13:24:53,721 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:25:00,489 - INFO - Run created succesfully.
+2025-10-22 13:25:01,998 - INFO - All custom labware definitions added.
+2025-10-22 13:25:02,570 - INFO - Labware loaded successfully.
+2025-10-22 13:25:02,575 - INFO - Containers loaded successfully.
+2025-10-22 13:25:06,399 - INFO - Pipettes loaded successfully.
+2025-10-22 13:50:57,380 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:51:04,344 - INFO - Run created succesfully.
+2025-10-22 13:51:05,416 - INFO - All custom labware definitions added.
+2025-10-22 13:51:05,838 - INFO - Labware loaded successfully.
+2025-10-22 13:51:05,847 - INFO - Containers loaded successfully.
+2025-10-22 13:51:09,628 - INFO - Pipettes loaded successfully.
+2025-10-22 13:51:27,943 - INFO - Robot homed.
+2025-10-22 13:51:34,852 - INFO - Picked up tip.
+2025-10-22 13:51:44,906 - INFO - Left pipette dropped tip into trash.
+2025-10-22 13:51:54,954 - INFO - Picked up tip.
+2025-10-22 13:52:07,664 - INFO - Right pipette dropped tip into trash.
+2025-10-22 13:53:28,042 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:53:34,623 - INFO - Run created succesfully.
+2025-10-22 13:53:35,722 - INFO - All custom labware definitions added.
+2025-10-22 13:53:36,120 - INFO - Labware loaded successfully.
+2025-10-22 13:53:36,126 - INFO - Containers loaded successfully.
+2025-10-22 13:53:39,853 - INFO - Pipettes loaded successfully.
+2025-10-22 13:54:00,278 - INFO - Robot homed.
+2025-10-22 13:54:08,055 - INFO - Picked up tip.
+2025-10-22 13:54:21,413 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:54:27,985 - INFO - Run created succesfully.
+2025-10-22 13:54:29,053 - INFO - All custom labware definitions added.
+2025-10-22 13:54:29,429 - INFO - Labware loaded successfully.
+2025-10-22 13:54:29,434 - INFO - Containers loaded successfully.
+2025-10-22 13:54:33,191 - INFO - Pipettes loaded successfully.
+2025-10-22 13:54:59,951 - INFO - Robot homed.
+2025-10-22 13:55:07,711 - INFO - Picked up tip.
+2025-10-22 13:55:13,763 - INFO - Touched tip performed, repeated 1 times
+2025-10-22 13:55:13,767 - INFO - Aspirated 100 uL from 3A1 with right pipette.
+2025-10-22 13:55:19,081 - INFO - Touched tip performed, repeated 1 times
+2025-10-22 13:55:19,083 - INFO - Dispensed 100 uL into well 3A1 with right pipette.
+2025-10-22 13:55:32,980 - INFO - Right pipette dropped tip into trash.
+2025-10-22 13:55:54,858 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:56:02,405 - INFO - Run created succesfully.
+2025-10-22 13:56:03,482 - INFO - All custom labware definitions added.
+2025-10-22 13:56:03,864 - INFO - Labware loaded successfully.
+2025-10-22 13:56:03,867 - INFO - Containers loaded successfully.
+2025-10-22 13:56:07,693 - INFO - Pipettes loaded successfully.
+2025-10-22 13:56:27,938 - INFO - Robot homed.
+2025-10-22 13:56:35,728 - INFO - Picked up tip.
+2025-10-22 13:56:43,526 - INFO - Touched tip performed, repeated 1 times
+2025-10-22 13:56:43,529 - INFO - Aspirated 100 uL from 2A3 with right pipette.
+2025-10-22 13:56:50,389 - INFO - Touched tip performed, repeated 1 times
+2025-10-22 13:56:50,391 - INFO - Dispensed 100 uL into well 3A1 with right pipette.
+2025-10-22 13:57:04,231 - INFO - Right pipette dropped tip into trash.
+2025-10-22 13:57:14,809 - INFO - Protocol uploaded succesfully.
+2025-10-22 13:57:21,523 - INFO - Run created succesfully.
+2025-10-22 13:57:22,647 - INFO - All custom labware definitions added.
+2025-10-22 13:57:23,050 - INFO - Labware loaded successfully.
+2025-10-22 13:57:23,057 - INFO - Containers loaded successfully.
+2025-10-22 13:57:26,869 - INFO - Pipettes loaded successfully.
+2025-10-22 13:57:47,159 - INFO - Robot homed.
+2025-10-22 13:57:54,082 - INFO - Picked up tip.
+2025-10-22 13:57:54,083 - INFO - Transferring 100 uL from 2A3 to well 3A1 with left pipette.
+2025-10-22 13:57:54,084 - ERROR - Left pipette (p20_single_gen2) does not have enough free volume to aspirate 100 uL! Cancelled aspirating step.
+2025-10-22 13:58:01,147 - INFO - Touched tip performed, repeated 1 times

@@ -1,0 +1,3 @@
+2025-10-22 13:55:13,766 - INFO - Container: aspirated 100 uL from this container with content [SDS: 10 mM, CTAB: 1.0 mM].
+2025-10-22 13:55:19,081 - INFO - Container: dispensed 100 uL into this container from source 3A1 containing [SDS: 10.0 mM, CTAB: 1.0 mM]. Current content container [SDS: 10.0 mM, CTAB: 1.0 mM] with a total volume of 0.15 mL.
+2025-10-22 13:56:50,390 - INFO - Container: dispensed 100 uL into this container from source 2A3 containing [water: pure mM]. Current content container [SDS: 6.0 mM, CTAB: 0.6 mM] with a total volume of 0.25 mL.
