@@ -1,3 +1,6 @@
+#TODO
+# - empty plate -> 96 containers
+
 # Imports
 
 ## Packages
@@ -110,12 +113,12 @@ class Config:
                 initial_volume = layout.loc[i, "initial volume (mL)"]
                 content = {}
                 for col in layout.columns:
-                    if "solution" in col:
-                        solution_name = layout.loc[i, col]
-                        concentration_col = col.replace("solution", "concentration")
+                    if "compound" in col:
+                        compound = layout.loc[i, col]
+                        concentration_col = col.replace("compound", "concentration")
                         concentration_value = layout.loc[i, concentration_col]
-                        if pd.notna(solution_name) and pd.notna(concentration_value):
-                            content[solution_name] = concentration_value
+                        if pd.notna(compound) and pd.notna(concentration_value):
+                            content[compound] = concentration_value
 
                 if function == "container":
                     container_class = self._find_type(labware_name=labware_name)
@@ -172,23 +175,23 @@ class Config:
 
     def save_containers(self, filename: str = 'containers_final_config'):
         data = []
-        max_solutions = 0
+        max_compounds = 0
 
         for well_id in self.containers:
             container = self.containers[well_id]
             row = {key: vars(container).get(key, '') for key in vars(container) if key  in ['WELL', 'LOCATION', 'LABWARE_NAME', 'volume_mL']}
             
             if 'content' in vars(container):
-                max_solutions = max(max_solutions, len(container.content))
-                for i in range(1, max_solutions + 1):
-                    solution_key = f'solution {i}'
+                max_compounds = max(max_compounds, len(container.content))
+                for i in range(1, max_compounds + 1):
+                    compound_key = f'compound {i}'
                     concentration_key = f'concentration {i}'
                     if i <= len(container.content):
-                        solution_name = list(container.content.keys())[i - 1]
-                        row[solution_key] = solution_name
-                        row[concentration_key] = container.content[solution_name]
+                        compound_name = list(container.content.keys())[i - 1]
+                        row[compound_key] = compound_name
+                        row[concentration_key] = container.content[compound_name]
                     else:
-                        row[solution_key] = ''
+                        row[compound_key] = ''
                         row[concentration_key] = ''
             data.append(row)
         df = pd.DataFrame(data)

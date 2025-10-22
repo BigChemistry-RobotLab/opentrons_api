@@ -1,2 +1,8 @@
 *.pyc
-examples
+
+# ignore all entries inside examples (files and subdirectories)
+examples/*
+
+# keep the examples directory and any .py files in its root
+!examples/
+!examples/*.py

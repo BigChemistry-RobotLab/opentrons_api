@@ -1,9 +1,10 @@
-from src.utils.load_save_functions import load_settings
+from src.utils.load_save_functions import load_settings, save_settings
 from src.opentrons.http_api import HttpAPI
 from src.opentrons.config import Config
 
+example_name = "example1"
 settings = load_settings(file_path="config/settings.json")
-settings['OUTPUT_FOLDER'] = "examples/example1"
+settings['OUTPUT_FOLDER'] = f"examples/{example_name}"
 
 api = HttpAPI(settings=settings)
 api.initialise()
@@ -21,3 +22,4 @@ right_pipette.pick_up_tip()
 right_pipette.drop_tip()
 
 config.save_containers()
+save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

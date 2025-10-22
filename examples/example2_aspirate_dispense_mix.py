@@ -1,9 +1,10 @@
-from src.utils.load_save_functions import load_settings
+from src.utils.load_save_functions import load_settings, save_settings
 from src.opentrons.http_api import HttpAPI
 from src.opentrons.config import Config
 
+example_name = "example2"
 settings = load_settings(file_path="config/settings.json")
-settings['OUTPUT_FOLDER'] = "examples/example2"
+settings['OUTPUT_FOLDER'] = f"examples/{example_name}"
 
 api = HttpAPI(settings=settings)
 api.initialise()
@@ -22,3 +23,4 @@ right_pipette.dispense(volume=100, destination=containers["3A1"], touch_tip=True
 right_pipette.drop_tip()
 
 config.save_containers()
+save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

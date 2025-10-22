@@ -207,12 +207,6 @@ class Pipette:
             )
             return
 
-        if self.volume - volume < 0:
-            self.protocol_logger.error(
-                f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) does not have enough volume to dispense {volume} uL! Cancelled dispensing step."
-            )
-            return
-
         self.http_api.dispense(
             pipette_id=self.PIPETTE_ID,
             labware_id=destination.LABWARE_ID,

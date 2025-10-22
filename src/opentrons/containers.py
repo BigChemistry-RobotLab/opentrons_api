@@ -1,5 +1,6 @@
 #TODO
 # - solvent is assumed to be same for all containers
+# - different diameter well plate?
 
 # Imports
 
@@ -59,12 +60,12 @@ class Container:
 
     def aspirate(self, volume: float, log=True):
         if self.volume_mL < (volume * 1e-3):
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 "Aspiration volume is larger than container volume!"
             )
             return
         if self._check_if_container_is_empty(self.content):
-            self.protocol_logger.warning(f"Source {self.WELL_ID} has no content")
+            self.container_logger.warning(f"Source {self.WELL_ID} has no content")
             return
 
         self.volume_mL -= volume * 1e-3
@@ -79,7 +80,7 @@ class Container:
 
     def dispense(self, volume: float, source: "Container", log=True):
         if (self.volume_mL * 1e3) + volume > self.MAX_VOLUME:
-            self.protocol_logger.warning("Overflowing of container!")
+            self.container_logger.warning("Overflowing of container!")
             return
 
         self.volume_mL += volume * 1e-3
@@ -87,7 +88,7 @@ class Container:
 
         # case 1:the source is empty -> warning, no dispensing from an empty container
         if self._check_if_container_is_empty(content=source.content):
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 f"Source {source.WELL_ID} of the dispensing step is empty."
             )
             self.container_logger.warning(
@@ -166,11 +167,11 @@ class Container:
     def _check_water_in_content(self, content: dict):
         contains_water = "water" in list(content.keys())
         if len(content.keys()) > 1 and contains_water:
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 "Found content with water and more compounds. Something went wrong here."
             )
         if len(content.keys()) == 0:
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 "Found content with length 0. Something went wrong here."
             )
         return contains_water
@@ -178,11 +179,11 @@ class Container:
     def _check_if_container_is_empty(self, content: dict):
         is_empty = "empty" in list(content.keys())
         if len(content.keys()) > 1 and is_empty:
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 "Found content empty and more compounds. Something went wrong here."
             )
         if len(content.keys()) == 0:
-            self.protocol_logger.warning(
+            self.container_logger.warning(
                 "Found content with length 0. Something went wrong here."
             )
         return is_empty
@@ -272,7 +273,6 @@ class Eppendorf(Container):
                 - GENERAL_OFFSET
             )
         return self.height_mm
-
 
 class FalconTube15(Container):
     """
