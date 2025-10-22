@@ -6,7 +6,7 @@ import json
 import csv
 import pandas as pd
 
-def load_settings(file_path="config/settings.json"):
+def load_settings(file_path: str):
     """
     Load settings from json file
 

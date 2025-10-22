@@ -11,38 +11,28 @@ from src.opentrons.http_api import HttpAPI
 class Pipette:
     def __init__(
         self,
-        opentrons_api: HttpAPI,
+        http_api: HttpAPI,
+        settings: dict,
         mount: str,
         pipette_name: str,
         pipette_id: str,
         tips_info: dict,
-        containers: dict,
-        needle_info = None,
+        containers: dict, #TODO if no pdt, containers not needed
+        # needle_info = None, #TODO pdt specific
     ):
         # general
-        settings = load_settings()
-        self.opentrons_api = opentrons_api
+        self.settings = settings
+        self.http_api = http_api
 
         # static attributes
         self.MOUNT = mount
         self.PIPETTE_NAME = pipette_name
         self.PIPETTE_ID = pipette_id
         self.TIPS_INFO = tips_info
-        self.NEEDLE_INFO = needle_info
+        # self.NEEDLE_INFO = needle_info #TODO pdt specific
         self.CONTAINERS = containers
-
-        # set max volume and offset pipettes (pipette specific)
-        if self.PIPETTE_NAME == "p20_single_gen2":
-            self.MAX_VOLUME = 20
-            self.OFFSET = settings["LEFT_PIPETTE_OFFSET_P20"]
-
-        elif self.PIPETTE_NAME == "p1000_single_gen2":
-            self.MAX_VOLUME = 1000
-            self.OFFSET = settings["RIGHT_PIPETTE_OFFSET_P1000"]
-        
-        elif self.PIPETTE_NAME == "p300_single_gen2":
-            self.MAX_VOLUME = 300
-            self.OFFSET = settings["RIGHT_PIPETTE_OFFSET_P300"]
+        self.OFFSET = self.settings[f"{self.MOUNT.upper()}_PIPETTE_OFFSET"]
+        self.MAX_VOLUME = self._find_max_volume()
 
         # dynamic attributes
         self.has_tip = False
@@ -56,9 +46,17 @@ class Pipette:
         # intialize logger
         self.logger = Logger(
             name="protocol",
-            file_path=f'experiments/{settings["EXPERIMENT_NAME"]}/meta_data',
+            file_path=f'{self.settings["OUTPUT_FOLDER"]}/meta_data',
         )
 
+    def _find_max_volume(self):
+        max_volume_map = {
+            "p20_single_gen2": 20,
+            "p1000_single_gen2": 1000,
+            "p300_single_gen2": 300,
+        }
+        return max_volume_map[self.PIPETTE_NAME]
+    
     def pick_up_tip(self, well=None):
         if self.has_tip:
             self.logger.error(
@@ -79,7 +77,7 @@ class Pipette:
         else:
             tips_id =  self.TIPS_INFO[next(iter(self.TIPS_INFO))]["labware_id"] # takes from the first tip rack
 
-        self.opentrons_api.pick_up_tip(
+        self.http_api.pick_up_tip(
             pipette_id=self.PIPETTE_ID,
             labware_id=tips_id,
             well=well,
@@ -97,54 +95,56 @@ class Pipette:
         if self.has_needle:
             self.logger.warning("Pipette has needle, which should be returned.")
 
-        self.opentrons_api.drop_tip(pipette_id=self.PIPETTE_ID)
+        self.http_api.drop_tip(pipette_id=self.PIPETTE_ID)
         self.logger.info(
             f"{self.MOUNT.capitalize()} pipette dropped tip into trash."
         )
         self.has_tip = False
         self.volume = 0
 
-    def pick_up_needle(self):
-        if self.has_tip:
-            self.logger.error("tried to pick up needle, while pipette has tip.")
-            return
-        if self.has_needle:
-            self.logger.warning("tried to pick up needle, but pipette already has needle")
-            return
+    #TODO pdt specific
+    # def pick_up_needle(self):
+    #     if self.has_tip:
+    #         self.logger.error("tried to pick up needle, while pipette has tip.")
+    #         return
+    #     if self.has_needle:
+    #         self.logger.warning("tried to pick up needle, but pipette already has needle")
+    #         return
 
-        # adjust offset to pick the needle up a bit more gently
-        offset = self.OFFSET.copy()
-        offset['z'] += 1
+    #     # adjust offset to pick the needle up a bit more gently
+    #     offset = self.OFFSET.copy()
+    #     offset['z'] += 1
 
-        self.opentrons_api.pick_up_tip(
-            pipette_id=self.PIPETTE_ID,
-            labware_id=self.NEEDLE_INFO["labware_id"],
-            well="A1",
-            offset=offset,
-        )
+    #     self.http_api.pick_up_tip(
+    #         pipette_id=self.PIPETTE_ID,
+    #         labware_id=self.NEEDLE_INFO["labware_id"],
+    #         well="A1",
+    #         offset=offset,
+    #     )
 
-        self.has_needle = True
-        self.logger.info("Picked up needle.")
+    #     self.has_needle = True
+    #     self.logger.info("Picked up needle.")
 
-    def return_needle(self):
-        pass
-        # if not self.has_needle:
-        #     self.logger.info("No needle to return!")
-        #     return
+    #TODO pdt specific
+    # def return_needle(self):
+    #     pass
+    #     # if not self.has_needle:
+    #     #     self.logger.info("No needle to return!")
+    #     #     return
 
-        # # bit deeper to plunge the needle in the tip rack
-        # offset = self.OFFSET.copy()
-        # offset['z'] -= 40
+    #     # # bit deeper to plunge the needle in the tip rack
+    #     # offset = self.OFFSET.copy()
+    #     # offset['z'] -= 40
 
-        # self.opentrons_api.drop_tip(
-        #     pipette_id=self.PIPETTE_ID,
-        #     labware_id=self.NEEDLE_INFO["labware_id"],
-        #     well="A1",
-        #     offset=offset,
-        # )
-        # self.has_needle = False
-        # self.volume = 0
-        # self.logger.info("Returned needle.")
+    #     # self.opentrons_api.drop_tip(
+    #     #     pipette_id=self.PIPETTE_ID,
+    #     #     labware_id=self.NEEDLE_INFO["labware_id"],
+    #     #     well="A1",
+    #     #     offset=offset,
+    #     # )
+    #     # self.has_needle = False
+    #     # self.volume = 0
+    #     # self.logger.info("Returned needle.")
 
     def return_tip(self, well: str = None):
         '''
@@ -167,7 +167,7 @@ class Pipette:
         offset = self.OFFSET.copy()
         offset['z'] -= 20
 
-        self.opentrons_api.drop_tip(
+        self.http_api.drop_tip(
             pipette_id=self.PIPETTE_ID,
             labware_id=tips_id,
             well=well,
@@ -229,7 +229,7 @@ class Pipette:
         if mix and (mix_order == "before" or mix_order == "both"):
             self.mixing(container=source, mix=mix)
 
-        self.opentrons_api.aspirate(
+        self.http_api.aspirate(
             pipette_id=self.PIPETTE_ID,
             labware_id=source.LABWARE_ID,
             well=source.WELL,
@@ -288,7 +288,7 @@ class Pipette:
         if mix and (mix_order == "before" or mix_order == "both"):
             self.mixing(container=destination, mix=mix)
 
-        self.opentrons_api.dispense(
+        self.http_api.dispense(
             pipette_id=self.PIPETTE_ID,
             labware_id=destination.LABWARE_ID,
             well=destination.WELL,
@@ -345,7 +345,7 @@ class Pipette:
             for key in offset:
                 offset_move[key] += offset[key]
 
-        self.opentrons_api.move_to_well(
+        self.http_api.move_to_well(
             pipette_id=self.PIPETTE_ID,
             labware_id=container.LABWARE_ID,
             well=container.WELL,
@@ -355,7 +355,7 @@ class Pipette:
     def move_to_tip_calibrate(self, well: str, offset: dict = dict(x=0, y=0, z=0)):
         #! This is used to check offset of pipettes
         tips_id = self.TIPS_INFO[next(iter(self.TIPS_INFO))]["labware_id"]
-        self.opentrons_api.move_to_well(
+        self.http_api.move_to_well(
             pipette_id=self.PIPETTE_ID,
             labware_id=tips_id,
             well=well,
@@ -364,7 +364,7 @@ class Pipette:
 
     def move_to_well_calibrate(self, container: Container, offset: dict = dict(x=0, y=0, z=0)):
         #! This is used to check offset of pipettes
-        self.opentrons_api.move_to_well(
+        self.http_api.move_to_well(
             pipette_id=self.PIPETTE_ID,
             labware_id=container.LABWARE_ID,
             well=container.WELL,
@@ -389,7 +389,7 @@ class Pipette:
             initial_offset["z"] -= percentage * container.DEPTH  
         
 
-        self.opentrons_api.move_to_well(
+        self.http_api.move_to_well(
             pipette_id=self.PIPETTE_ID,
             labware_id=container.LABWARE_ID,
             well=container.WELL,
@@ -411,14 +411,14 @@ class Pipette:
                     offset["y"] -= radius
                 elif i == 3:
                     offset["y"] += radius
-                self.opentrons_api.move_to_well(
+                self.http_api.move_to_well(
                     pipette_id=self.PIPETTE_ID,
                     labware_id=container.LABWARE_ID,
                     well=container.WELL,
                     offset=offset,
                     speed=30,
                 )
-                self.opentrons_api.move_to_well(
+                self.http_api.move_to_well(
                     pipette_id=self.PIPETTE_ID,
                     labware_id=container.LABWARE_ID,
                     well=container.WELL,
@@ -438,7 +438,7 @@ class Pipette:
         )
 
     def blow_out(self, container: Container):
-        self.opentrons_api.blow_out(
+        self.http_api.blow_out(
             pipette_id=self.PIPETTE_ID,
             labware_id=container.LABWARE_ID,
             well=container.WELL,
@@ -479,6 +479,7 @@ class Pipette:
         )
 
     def remove_air_gap(self, at_drop_stage: bool = False):
+        #TODO fix for pdt
         if not self.has_tip and not self.has_needle:
             self.logger.error("No tip/needle attached to remove air_gap!")
             return
@@ -511,42 +512,42 @@ class Pipette:
         self.logger.info(f"Air gap of {self.air_gap_volume} uL removed in {self.MOUNT} pipette.")
         self.air_gap_volume = 0
 
-    def clean_on_sponge(self):
-        if not self.has_tip and not self.has_needle:
-            self.logger.error("No tip or needle attached to clean on sponge!")
-            return
-        try:
-            sponge = self.CONTAINERS["sponge"]
-        except KeyError:
-            self.logger.error("No sponge container found!")
-            return
+    # def clean_on_sponge(self):
+    #     if not self.has_tip and not self.has_needle:
+    #         self.logger.error("No tip or needle attached to clean on sponge!")
+    #         return
+    #     try:
+    #         sponge = self.CONTAINERS["sponge"]
+    #     except KeyError:
+    #         self.logger.error("No sponge container found!")
+    #         return
 
-        self.opentrons_api.move_to_well(
-            pipette_id=self.PIPETTE_ID,
-            labware_id=sponge.LABWARE_ID,
-            well=sponge.well,
-            offset=self.OFFSET,
-        )
-        for i in range(3):
-            offset = self.OFFSET.copy()
-            offset["z"] -= 3
+    #     self.http_api.move_to_well(
+    #         pipette_id=self.PIPETTE_ID,
+    #         labware_id=sponge.LABWARE_ID,
+    #         well=sponge.well,
+    #         offset=self.OFFSET,
+    #     )
+    #     for i in range(3):
+    #         offset = self.OFFSET.copy()
+    #         offset["z"] -= 3
 
-            self.opentrons_api.move_to_well(
-                pipette_id=self.PIPETTE_ID,
-                labware_id=sponge.LABWARE_ID,
-                well=sponge.well,
-                offset=offset,
-                speed=30,
-            )
-            self.opentrons_api.move_to_well(
-                pipette_id=self.PIPETTE_ID,
-                labware_id=sponge.LABWARE_ID,
-                well=sponge.well,
-                offset=self.OFFSET,
-                speed=30,
-            )
-        self.logger.info("Tip/needle cleaned on sponge.")
-        sponge.update_well()
+    #         self.http_api.move_to_well(
+    #             pipette_id=self.PIPETTE_ID,
+    #             labware_id=sponge.LABWARE_ID,
+    #             well=sponge.well,
+    #             offset=offset,
+    #             speed=30,
+    #         )
+    #         self.http_api.move_to_well(
+    #             pipette_id=self.PIPETTE_ID,
+    #             labware_id=sponge.LABWARE_ID,
+    #             well=sponge.well,
+    #             offset=self.OFFSET,
+    #             speed=30,
+    #         )
+    #     self.logger.info("Tip/needle cleaned on sponge.")
+    #     sponge.update_well()
 
     def __str__(self):
         return f"""

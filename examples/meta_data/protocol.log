@@ -28,3 +28,161 @@
 2025-10-21 17:11:24,823 - INFO - Protocol uploaded succesfully.
 2025-10-21 17:11:31,224 - INFO - Run created succesfully.
 2025-10-21 17:11:32,391 - INFO - All custom labware definitions added.
+2025-10-22 09:35:10,507 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:35:16,920 - INFO - Run created succesfully.
+2025-10-22 09:35:18,140 - INFO - All custom labware definitions added.
+2025-10-22 09:36:07,795 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:36:14,030 - INFO - Run created succesfully.
+2025-10-22 09:36:15,144 - INFO - All custom labware definitions added.
+2025-10-22 09:36:57,137 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:37:03,448 - INFO - Run created succesfully.
+2025-10-22 09:37:04,488 - INFO - All custom labware definitions added.
+2025-10-22 09:37:04,803 - INFO - Labware loaded successfully.
+2025-10-22 09:42:51,742 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:42:58,147 - INFO - Run created succesfully.
+2025-10-22 09:42:59,331 - INFO - All custom labware definitions added.
+2025-10-22 09:42:59,630 - INFO - Labware loaded successfully.
+2025-10-22 09:43:36,235 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:43:42,658 - INFO - Run created succesfully.
+2025-10-22 09:43:43,790 - INFO - All custom labware definitions added.
+2025-10-22 09:43:44,078 - INFO - Labware loaded successfully.
+2025-10-22 09:44:01,926 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:44:08,319 - INFO - Run created succesfully.
+2025-10-22 09:44:09,397 - INFO - All custom labware definitions added.
+2025-10-22 09:44:09,687 - INFO - Labware loaded successfully.
+2025-10-22 09:44:09,691 - ERROR - Error loading containers: FalconTube50.__init__() got an unexpected keyword argument 'settings'
+2025-10-22 09:46:27,652 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:46:34,139 - INFO - Run created succesfully.
+2025-10-22 09:46:35,172 - INFO - All custom labware definitions added.
+2025-10-22 09:46:35,467 - INFO - Labware loaded successfully.
+2025-10-22 09:46:35,469 - ERROR - Error loading containers: FalconTube50.__init__() got an unexpected keyword argument 'settings'
+2025-10-22 09:48:36,677 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:48:43,070 - INFO - Run created succesfully.
+2025-10-22 09:48:44,153 - INFO - All custom labware definitions added.
+2025-10-22 09:48:44,447 - INFO - Labware loaded successfully.
+2025-10-22 09:48:44,448 - ERROR - Error loading containers: 'EXPERIMENT_NAME'
+2025-10-22 09:49:31,091 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:49:37,593 - INFO - Run created succesfully.
+2025-10-22 09:49:38,679 - INFO - All custom labware definitions added.
+2025-10-22 09:49:39,014 - INFO - Labware loaded successfully.
+2025-10-22 09:49:39,021 - ERROR - Error loading containers: 'PlateWell' object has no attribute 'settings'
+2025-10-22 09:50:48,976 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:50:55,402 - INFO - Run created succesfully.
+2025-10-22 09:50:56,483 - INFO - All custom labware definitions added.
+2025-10-22 09:50:56,794 - INFO - Labware loaded successfully.
+2025-10-22 09:50:56,798 - ERROR - Error loading containers: 'PlateWell' object has no attribute 'settings'
+2025-10-22 09:56:47,010 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:56:53,624 - INFO - Run created succesfully.
+2025-10-22 09:56:54,702 - INFO - All custom labware definitions added.
+2025-10-22 09:56:54,918 - INFO - Labware loaded successfully.
+2025-10-22 09:56:54,922 - INFO - Containers loaded successfully.
+2025-10-22 09:58:39,212 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:58:45,737 - INFO - Run created succesfully.
+2025-10-22 09:58:46,793 - INFO - All custom labware definitions added.
+2025-10-22 09:58:46,995 - INFO - Labware loaded successfully.
+2025-10-22 09:58:46,999 - INFO - Containers loaded successfully.
+2025-10-22 09:59:22,999 - INFO - Protocol uploaded succesfully.
+2025-10-22 09:59:29,421 - INFO - Run created succesfully.
+2025-10-22 09:59:30,543 - INFO - All custom labware definitions added.
+2025-10-22 09:59:30,853 - INFO - Labware loaded successfully.
+2025-10-22 09:59:30,861 - ERROR - Error loading containers: 'PlateWell' object has no attribute 'settings'
+2025-10-22 10:00:53,994 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:01:00,581 - INFO - Run created succesfully.
+2025-10-22 10:01:01,913 - INFO - All custom labware definitions added.
+2025-10-22 10:01:02,260 - INFO - Labware loaded successfully.
+2025-10-22 10:01:02,263 - INFO - Containers loaded successfully.
+2025-10-22 10:02:01,008 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:02:07,416 - INFO - Run created succesfully.
+2025-10-22 10:02:08,519 - INFO - All custom labware definitions added.
+2025-10-22 10:02:08,831 - INFO - Labware loaded successfully.
+2025-10-22 10:02:08,834 - INFO - Containers loaded successfully.
+2025-10-22 10:02:51,192 - INFO - Robot homed.
+2025-10-22 10:02:56,848 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:03:03,647 - INFO - Run created succesfully.
+2025-10-22 10:03:04,707 - INFO - All custom labware definitions added.
+2025-10-22 10:03:05,011 - INFO - Labware loaded successfully.
+2025-10-22 10:03:05,017 - INFO - Containers loaded successfully.
+2025-10-22 10:03:06,899 - ERROR - Error loading pipettes: load_settings() missing 1 required positional argument: 'file_path'
+2025-10-22 10:03:48,613 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:03:55,072 - INFO - Run created succesfully.
+2025-10-22 10:03:56,290 - INFO - All custom labware definitions added.
+2025-10-22 10:03:56,613 - INFO - Labware loaded successfully.
+2025-10-22 10:03:56,615 - INFO - Containers loaded successfully.
+2025-10-22 10:03:58,522 - ERROR - Error loading pipettes: load_settings() missing 1 required positional argument: 'file_path'
+2025-10-22 10:06:51,853 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:06:58,284 - INFO - Run created succesfully.
+2025-10-22 10:07:02,608 - INFO - All custom labware definitions added.
+2025-10-22 10:07:02,899 - INFO - Labware loaded successfully.
+2025-10-22 10:07:02,903 - INFO - Containers loaded successfully.
+2025-10-22 10:07:04,779 - ERROR - Error loading pipettes: load_settings() missing 1 required positional argument: 'file_path'
+2025-10-22 10:32:38,018 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:32:44,383 - INFO - Run created succesfully.
+2025-10-22 10:32:45,426 - INFO - All custom labware definitions added.
+2025-10-22 10:32:45,730 - INFO - Labware loaded successfully.
+2025-10-22 10:32:45,733 - INFO - Containers loaded successfully.
+2025-10-22 10:32:47,622 - ERROR - Error loading pipettes: Pipette.__init__() missing 1 required positional argument: 'settings'
+2025-10-22 10:39:50,616 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:39:57,108 - INFO - Run created succesfully.
+2025-10-22 10:39:58,178 - INFO - All custom labware definitions added.
+2025-10-22 10:39:58,481 - INFO - Labware loaded successfully.
+2025-10-22 10:39:58,483 - INFO - Containers loaded successfully.
+2025-10-22 10:40:02,477 - ERROR - No tips found for tips P20
+2025-10-22 10:40:02,479 - INFO - Pipettes loaded successfully.
+2025-10-22 10:44:14,498 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:44:21,160 - INFO - Run created succesfully.
+2025-10-22 10:44:22,220 - INFO - All custom labware definitions added.
+2025-10-22 10:44:22,515 - INFO - Labware loaded successfully.
+2025-10-22 10:44:22,516 - ERROR - Error loading containers: 'tips P20, 1'
+2025-10-22 10:44:26,287 - ERROR - No tips found for tips P20
+2025-10-22 10:44:26,291 - INFO - Pipettes loaded successfully.
+2025-10-22 10:48:37,797 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:48:44,132 - INFO - Run created succesfully.
+2025-10-22 10:48:45,170 - INFO - All custom labware definitions added.
+2025-10-22 10:48:45,475 - INFO - Labware loaded successfully.
+2025-10-22 10:48:45,478 - ERROR - Error loading containers: 'tips P20, 1'
+2025-10-22 10:48:49,241 - ERROR - No tips found for tips P20
+2025-10-22 10:48:49,244 - INFO - Pipettes loaded successfully.
+2025-10-22 10:50:41,628 - INFO - Protocol uploaded succesfully.
+2025-10-22 10:50:48,065 - INFO - Run created succesfully.
+2025-10-22 10:50:49,103 - INFO - All custom labware definitions added.
+2025-10-22 10:50:49,490 - INFO - Labware loaded successfully.
+2025-10-22 10:50:49,496 - INFO - Containers loaded successfully.
+2025-10-22 10:50:53,276 - INFO - Pipettes loaded successfully.
+2025-10-22 10:52:08,543 - INFO - Robot homed.
+2025-10-22 10:52:16,295 - INFO - Picked up tip.
+2025-10-22 11:18:57,248 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:19:04,074 - INFO - Run created succesfully.
+2025-10-22 11:19:05,132 - INFO - All custom labware definitions added.
+2025-10-22 11:19:05,526 - INFO - Labware loaded successfully.
+2025-10-22 11:19:05,529 - ERROR - Error loading containers: 'concentration 1'
+2025-10-22 11:19:09,287 - INFO - Pipettes loaded successfully.
+2025-10-22 11:20:48,381 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:20:55,037 - INFO - Run created succesfully.
+2025-10-22 11:20:56,142 - INFO - All custom labware definitions added.
+2025-10-22 11:20:56,537 - INFO - Labware loaded successfully.
+2025-10-22 11:20:56,544 - INFO - Containers loaded successfully.
+2025-10-22 11:21:00,337 - INFO - Pipettes loaded successfully.
+2025-10-22 11:42:34,448 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:42:41,271 - INFO - Run created succesfully.
+2025-10-22 11:42:42,414 - INFO - All custom labware definitions added.
+2025-10-22 11:42:42,800 - INFO - Labware loaded successfully.
+2025-10-22 11:42:42,806 - INFO - Containers loaded successfully.
+2025-10-22 11:42:46,622 - INFO - Pipettes loaded successfully.
+2025-10-22 11:43:43,347 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:43:49,981 - INFO - Run created succesfully.
+2025-10-22 11:43:51,034 - INFO - All custom labware definitions added.
+2025-10-22 11:43:51,462 - INFO - Labware loaded successfully.
+2025-10-22 11:43:51,464 - INFO - Containers loaded successfully.
+2025-10-22 11:43:55,238 - INFO - Pipettes loaded successfully.
+2025-10-22 11:45:30,370 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:45:36,873 - INFO - Run created succesfully.
+2025-10-22 11:45:37,945 - INFO - All custom labware definitions added.
+2025-10-22 11:45:38,329 - INFO - Labware loaded successfully.
+2025-10-22 11:45:38,331 - INFO - Containers loaded successfully.
+2025-10-22 11:45:42,087 - INFO - Pipettes loaded successfully.
+2025-10-22 11:46:15,757 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:46:22,267 - INFO - Run created succesfully.
+2025-10-22 11:46:23,305 - INFO - All custom labware definitions added.
+2025-10-22 11:46:23,704 - INFO - Labware loaded successfully.
+2025-10-22 11:46:23,710 - INFO - Containers loaded successfully.
+2025-10-22 11:46:27,427 - INFO - Pipettes loaded successfully.

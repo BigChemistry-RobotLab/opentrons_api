@@ -1,3 +1,6 @@
+#TODO
+# - solvent is assumed to be same for all containers
+
 # Imports
 
 ## Packages
@@ -13,14 +16,13 @@ class Container:
         self,
         labware_info: dict,
         well: str,
+        settings: dict,
         initial_volume_mL: float = 0,
         content: dict = {"empty": "pure"},
         inner_diameter_mm: float = None,
-    ):
-        # Settings
-        from utils.load_save_functions import load_settings
 
-        self.settings = load_settings()
+    ):
+
 
         # Constant attributes
         self.WELL = well
@@ -41,25 +43,18 @@ class Container:
         # Variable attributes
         self.volume_mL = self.INITIAL_VOLUME_ML
         self.height_mm = self.INITIAL_HEIGHT_MM
-
+        self.settings = settings
         self.content = content
 
-        # Create logger (container & protocol)
+        # Create logger for container
+
         os.makedirs(
-            f"experiments/{self.settings['EXPERIMENT_NAME']}/data/{self.LABWARE_NAME}",
-            exist_ok=True,
-        )
-        os.makedirs(
-            f"experiments/{self.settings['EXPERIMENT_NAME']}/data/{self.LABWARE_NAME}/{self.WELL_ID}",
+            f"{self.settings['OUTPUT_FOLDER']}/data/{self.LABWARE_NAME}/{self.WELL_ID}",
             exist_ok=True,
         )
         self.container_logger = Logger(
             name=self.WELL_ID,
-            file_path=f"experiments/{self.settings['EXPERIMENT_NAME']}/data/{self.LABWARE_NAME}/{self.WELL_ID}",
-        )
-        self.protocol_logger = Logger(
-            name="protocol",
-            file_path=f'experiments/{self.settings["EXPERIMENT_NAME"]}/meta_data',
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/data/{self.LABWARE_NAME}/{self.WELL_ID}",
         )
 
     def aspirate(self, volume: float, log=True):
@@ -226,11 +221,12 @@ class Eppendorf(Container):
     """
 
     def __init__(
-        self, labware_info: dict, well: str, initial_volume_mL: float, content: dict
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content: dict
     ):
         super().__init__(
             labware_info,
             well,
+            settings,
             initial_volume_mL,
             content,
             inner_diameter_mm=10,
@@ -285,11 +281,12 @@ class FalconTube15(Container):
     """
 
     def __init__(
-        self, labware_info: dict, well: str, initial_volume_mL: float, content
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content
     ):
         super().__init__(
             labware_info,
             well,
+            settings,
             initial_volume_mL,
             content,
             inner_diameter_mm=15.25,
@@ -315,11 +312,12 @@ class FalconTube50(Container):
     """
 
     def __init__(
-        self, labware_info: dict, well: str, initial_volume_mL: float, content
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content
     ):
         super().__init__(
             labware_info,
             well,
+            settings,
             initial_volume_mL,
             content,
             inner_diameter_mm=28,
@@ -344,11 +342,12 @@ class GlassVial(Container):
     """
 
     def __init__(
-        self, labware_info: dict, well: str, initial_volume_mL: float, content
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content
     ):
         super().__init__(
             labware_info,
             well,
+            settings,
             initial_volume_mL,
             content,
             inner_diameter_mm=18,
@@ -363,15 +362,17 @@ class GlassVial(Container):
 class PlateWell(Container):
     """
     Container class for a well in a plate (max volume 400 uL)
-    Accurate t0 40 uL
+    Accurate to 40 uL
+    #TODO general for any circular well? 
     """
 
     def __init__(
-        self, labware_info: dict, well: str, initial_volume_mL: float, content
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content
     ):
         super().__init__(
             labware_info,
             well,
+            settings,
             initial_volume_mL,
             content,
             inner_diameter_mm=6.96,
@@ -379,115 +380,114 @@ class PlateWell(Container):
         self.CONTAINER_TYPE = "Plate well"
 
     def update_liquid_height(self, volume_mL):
-        # self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
-        self.height_mm = self.settings["WELL_DEPTH_MM"]  # static height for now
+        self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
         return self.height_mm
 
+## Pendant drop classes
+# class DropStage:
+#     """
+#     Drop stage representation as container
+#     """
 
-class DropStage:
-    """
-    Drop stage representation as container
-    """
+#     def __init__(self, labware_info):
+#         self.LABWARE_ID = labware_info["labware_id"]
+#         self.LABWARE_NAME = labware_info["labware_name"]
+#         self.LOCATION = labware_info["location"]
+#         self.CONTAINER_TYPE = "Cuvette"
+#         self.WELL = "A1"  # always 1 well in drop stage
+#         self.WELL_ID = f"{self.LOCATION}{self.WELL}"
+#         self.DEPTH = labware_info["depth"]
+#         self.height_mm = labware_info["depth"]
+#         self.MAX_VOLUME = labware_info["max_volume"]
+#         self.solution_name = "empty"
+#         self.concentration = "pure"
 
-    def __init__(self, labware_info):
-        self.LABWARE_ID = labware_info["labware_id"]
-        self.LABWARE_NAME = labware_info["labware_name"]
-        self.LOCATION = labware_info["location"]
-        self.CONTAINER_TYPE = "Cuvette"
-        self.WELL = "A1"  # always 1 well in drop stage
-        self.WELL_ID = f"{self.LOCATION}{self.WELL}"
-        self.DEPTH = labware_info["depth"]
-        self.height_mm = labware_info["depth"]
-        self.MAX_VOLUME = labware_info["max_volume"]
-        self.solution_name = "empty"
-        self.concentration = "pure"
+#     def aspirate(self, volume, log=True):
+#         pass
 
-    def aspirate(self, volume, log=True):
-        pass
+#     def dispense(self, volume, source: Container, log=True):
+#         self.solution_name = source.solution_name
+#         pass
 
-    def dispense(self, volume, source: Container, log=True):
-        self.solution_name = source.solution_name
-        pass
+#     def __str__(self):
+#         return f"""
+#         Drop stage object
 
-    def __str__(self):
-        return f"""
-        Drop stage object
-
-        Container type: {self.CONTAINER_TYPE}
-        Well: {self.WELL}
-        Location: {self.LOCATION}
-        Drop height:  {self.height_mm:.2f} mm
-        """
-
-
-class LightHolder:
-    """
-    Light stage representation as container
-    """
-
-    def __init__(self, labware_info):
-        self.LABWARE_ID = labware_info["labware_id"]
-        self.LABWARE_NAME = labware_info["labware_name"]
-        self.LOCATION = labware_info["location"]
-        self.CONTAINER_TYPE = "Light holder"
-        self.WELL = "A1"  # place holder
-        self.WELL_ID = f"{self.LOCATION}{self.WELL}"
-        self.DEPTH = labware_info["depth"]
-        self.height_mm = labware_info["depth"]
-        self.MAX_VOLUME = labware_info["max_volume"]
-
-    def aspirate(self, volume):
-        print("Attempted to aspirate from light holder. This should never be the case!")
-        pass
-
-    def dispense(self, volume, source: Container):
-        print("Attempted to dispense from light holder. This should never be the case!")
-        pass
-
-    def __str__(self):
-        return f"""
-        Light holder object:
-
-        Container type: {self.CONTAINER_TYPE}
-        Location: {self.LOCATION}
-        """
+#         Container type: {self.CONTAINER_TYPE}
+#         Well: {self.WELL}
+#         Location: {self.LOCATION}
+#         Drop height:  {self.height_mm:.2f} mm
+#         """
 
 
-class Sponge:
-    """
-    Sponge representation as container
-    """
+# class LightHolder:
+#     """
+#     Light stage representation as container
+#     """
 
-    def __init__(self, labware_info):
-        self.LABWARE_ID = labware_info["labware_id"]
-        self.LABWARE_NAME = labware_info["labware_name"]
-        self.LOCATION = labware_info["location"]
-        self.CONTAINER_TYPE = "Sponge"
-        self.ORDERING = labware_info["ordering"]
-        self.DEPTH = labware_info["depth"]
-        self.height_mm = labware_info["depth"]
-        self.MAX_VOLUME = labware_info["max_volume"]
+#     def __init__(self, labware_info):
+#         self.LABWARE_ID = labware_info["labware_id"]
+#         self.LABWARE_NAME = labware_info["labware_name"]
+#         self.LOCATION = labware_info["location"]
+#         self.CONTAINER_TYPE = "Light holder"
+#         self.WELL = "A1"  # place holder
+#         self.WELL_ID = f"{self.LOCATION}{self.WELL}"
+#         self.DEPTH = labware_info["depth"]
+#         self.height_mm = labware_info["depth"]
+#         self.MAX_VOLUME = labware_info["max_volume"]
 
-        self.index = 0
-        self.well = self.ORDERING[self.index]
+#     def aspirate(self, volume):
+#         print("Attempted to aspirate from light holder. This should never be the case!")
+#         pass
 
-    def update_well(self):
-        self.index += 1
-        self.well = self.ORDERING[self.index]
+#     def dispense(self, volume, source: Container):
+#         print("Attempted to dispense from light holder. This should never be the case!")
+#         pass
 
-    def aspirate(self, volume):
-        print("Attempted to aspirate from sponge. This should never be the case!")
-        pass
+#     def __str__(self):
+#         return f"""
+#         Light holder object:
 
-    def dispense(self, volume, source: Container):
-        print("Attempted to dispense from sponge. This should never be the case!")
-        pass
+#         Container type: {self.CONTAINER_TYPE}
+#         Location: {self.LOCATION}
+#         """
 
-    def __str__(self):
-        return f"""
-        Sponge object:
 
-        Container type: {self.CONTAINER_TYPE}
-        Location: {self.LOCATION}
-        Current well: {self.well}
-        """
+# class Sponge:
+#     """
+#     Sponge representation as container
+#     """
+
+#     def __init__(self, labware_info):
+#         self.LABWARE_ID = labware_info["labware_id"]
+#         self.LABWARE_NAME = labware_info["labware_name"]
+#         self.LOCATION = labware_info["location"]
+#         self.CONTAINER_TYPE = "Sponge"
+#         self.ORDERING = labware_info["ordering"]
+#         self.DEPTH = labware_info["depth"]
+#         self.height_mm = labware_info["depth"]
+#         self.MAX_VOLUME = labware_info["max_volume"]
+
+#         self.index = 0
+#         self.well = self.ORDERING[self.index]
+
+#     def update_well(self):
+#         self.index += 1
+#         self.well = self.ORDERING[self.index]
+
+#     def aspirate(self, volume):
+#         print("Attempted to aspirate from sponge. This should never be the case!")
+#         pass
+
+#     def dispense(self, volume, source: Container):
+#         print("Attempted to dispense from sponge. This should never be the case!")
+#         pass
+
+#     def __str__(self):
+#         return f"""
+#         Sponge object:
+
+#         Container type: {self.CONTAINER_TYPE}
+#         Location: {self.LOCATION}
+#         Current well: {self.well}
+#         """
