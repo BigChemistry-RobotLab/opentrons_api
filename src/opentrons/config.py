@@ -1,6 +1,3 @@
-#TODO
-#
-
 # Imports
 
 ## Packages
@@ -45,7 +42,6 @@ class Config:
                 pipette_name=self.RIGHT_PIPETTE_NAME,
                 pipette_id=self.right_pipette_id,
                 tips_info=self._find_tips_info(pipette_name = self.RIGHT_PIPETTE_NAME),
-                containers=self.containers,
             )
 
             self.left_pipette_id = self.http_api.load_pipette(
@@ -58,8 +54,6 @@ class Config:
                 pipette_name=self.LEFT_PIPETTE_NAME,
                 pipette_id=self.left_pipette_id,
                 tips_info=self._find_tips_info(pipette_name = self.LEFT_PIPETTE_NAME),
-                containers=self.containers,
-                # needle_info=self._find_needle_info, #TODO: pendant drop dependent
             )
             self.logger.info("Pipettes loaded successfully.")
             return left_pipette, right_pipette
@@ -71,8 +65,10 @@ class Config:
         #TODO - check if no labware occupies same spot
         layout = self.LAYOUT
         labware = {}
+
         try:
             for position in layout["deck position"].unique():
+
                 # robot type causes different position (int or str)
                 if self.ROBOT_TYPE == "OT2":
                     position = int(position)
@@ -120,16 +116,6 @@ class Config:
                         concentration_value = layout.loc[i, concentration_col]
                         if pd.notna(solution_name) and pd.notna(concentration_value):
                             content[solution_name] = concentration_value
-
-                #TODO specific to pendant drop
-                # if function == "drop_stage":
-                #     containers[labware_name] = DropStage(labware_info=labware_info)
-
-                # elif function == "light_holder":
-                #     containers[labware_name] = LightHolder(labware_info=labware_info)
-
-                # elif function == "sponge":
-                #     containers[labware_name] = Sponge(labware_info=labware_info)
 
                 if function == "container":
                     container_class = self._find_type(labware_name=labware_name)
@@ -206,9 +192,9 @@ class Config:
                         row[concentration_key] = ''
             data.append(row)
         df = pd.DataFrame(data)
-        df.to_csv(f'{self.settings["OUTPUT_FOLDER"]}/{filename}.csv', index=False)
+        df.to_csv(f'{self.settings["OUTPUT_FOLDER"]}/meta_data/{filename}.csv', index=False)
 
-        self.logger.info("saved final state containers to a csv file.")
+        self.logger.info("Saved final state containers to a csv file.")
 
     def _find_tips_info(self, pipette_name: str):
 
@@ -225,9 +211,3 @@ class Config:
         if not tips_info:
             self.logger.error(f"No tips found for {key_word}")
         return tips_info
-
-    # #TODO pendant drop
-    # def _find_needle_info(self, key_word: str):
-    #     for labware_name in self.LABWARE.keys():
-    #         if key_word in labware_name:
-    #             return self.LABWARE[labware_name]

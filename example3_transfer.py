@@ -18,3 +18,5 @@ api.home()
 left_pipette.pick_up_tip()
 left_pipette.transfer(volume=14, source=containers["2A3"], destination=containers["3A1"], touch_tip=True)
 left_pipette.drop_tip()
+
+config.save_containers()

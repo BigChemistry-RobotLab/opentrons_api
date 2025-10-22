@@ -17,5 +17,8 @@ api.home()
 
 right_pipette.pick_up_tip()
 right_pipette.aspirate(volume=100, source=containers["2A3"], touch_tip=True)
+right_pipette.mixing(container=containers["2A3"], volume_mix=50, repeat=3)
 right_pipette.dispense(volume=100, destination=containers["3A1"], touch_tip=True, blow_out=True)
 right_pipette.drop_tip()
+
+config.save_containers()

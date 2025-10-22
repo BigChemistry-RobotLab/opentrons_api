@@ -17,8 +17,6 @@ class Pipette:
         pipette_name: str,
         pipette_id: str,
         tips_info: dict,
-        containers: dict, #TODO if no pdt, containers not needed
-        # needle_info = None, #TODO pdt specific
     ):
         # general
         self.settings = settings
@@ -29,8 +27,6 @@ class Pipette:
         self.PIPETTE_NAME = pipette_name
         self.PIPETTE_ID = pipette_id
         self.TIPS_INFO = tips_info
-        # self.NEEDLE_INFO = needle_info #TODO pdt specific
-        self.CONTAINERS = containers
         self.OFFSET = self.settings[f"{self.MOUNT.upper()}_PIPETTE_OFFSET"]
         self.MAX_VOLUME = self._find_max_volume()
 
@@ -61,12 +57,6 @@ class Pipette:
         if self.has_tip:
             self.logger.error(
                 f"Could not pick up tip as {self.MOUNT} pipette already has one!"
-            )
-            return
-
-        if self.has_needle:
-            self.logger.error(
-                f"Could not pick up tip as {self.MOUNT} pipette has a needle attached."
             )
             return
 
@@ -101,50 +91,6 @@ class Pipette:
         )
         self.has_tip = False
         self.volume = 0
-
-    #TODO pdt specific
-    # def pick_up_needle(self):
-    #     if self.has_tip:
-    #         self.logger.error("tried to pick up needle, while pipette has tip.")
-    #         return
-    #     if self.has_needle:
-    #         self.logger.warning("tried to pick up needle, but pipette already has needle")
-    #         return
-
-    #     # adjust offset to pick the needle up a bit more gently
-    #     offset = self.OFFSET.copy()
-    #     offset['z'] += 1
-
-    #     self.http_api.pick_up_tip(
-    #         pipette_id=self.PIPETTE_ID,
-    #         labware_id=self.NEEDLE_INFO["labware_id"],
-    #         well="A1",
-    #         offset=offset,
-    #     )
-
-    #     self.has_needle = True
-    #     self.logger.info("Picked up needle.")
-
-    #TODO pdt specific
-    # def return_needle(self):
-    #     pass
-    #     # if not self.has_needle:
-    #     #     self.logger.info("No needle to return!")
-    #     #     return
-
-    #     # # bit deeper to plunge the needle in the tip rack
-    #     # offset = self.OFFSET.copy()
-    #     # offset['z'] -= 40
-
-    #     # self.opentrons_api.drop_tip(
-    #     #     pipette_id=self.PIPETTE_ID,
-    #     #     labware_id=self.NEEDLE_INFO["labware_id"],
-    #     #     well="A1",
-    #     #     offset=offset,
-    #     # )
-    #     # self.has_needle = False
-    #     # self.volume = 0
-    #     # self.logger.info("Returned needle.")
 
     def return_tip(self, well: str = None):
         '''
@@ -200,7 +146,6 @@ class Pipette:
         volume: float,
         source: Container,
         touch_tip=False,
-        mix=None,
         depth_offset=0,
         flow_rate=100,
         log=True,
@@ -221,14 +166,6 @@ class Pipette:
             )
             return
 
-        if mix:
-            mix_order = mix[0]
-            if mix_order not in ["before", "after", "both"]:
-                self.logger.warning(f"mix_order {mix_order} not recognized.")
-
-        if mix and (mix_order == "before" or mix_order == "both"):
-            self.mixing(container=source, mix=mix)
-
         self.http_api.aspirate(
             pipette_id=self.PIPETTE_ID,
             labware_id=source.LABWARE_ID,
@@ -238,8 +175,6 @@ class Pipette:
             offset=self.OFFSET,
             flow_rate=flow_rate
         )
-        if mix and (mix_order == "after" or mix_order == "both"):
-            self.mixing(container=source, mix=mix)
 
         if touch_tip:
             self.touch_tip(container=source)
@@ -260,7 +195,6 @@ class Pipette:
         volume: float,
         destination: Container,
         touch_tip=False,
-        mix=None,
         blow_out=False,
         depth_offset=0,
         flow_rate=100,
@@ -273,20 +207,11 @@ class Pipette:
             )
             return
 
-        # TODO this gives a weird error with mixing
-        # if self.volume - volume < 0:
-        #     self.protocol_logger.error(
-        #         f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) does not have enough volume to dispense {volume} uL! Cancelled dispensing step."
-        #     )
-        #     return
-
-        if mix:
-            mix_order = mix[0]
-            if mix_order not in ["before", "after", "both"]:
-                self.logger.warning(f"mix_order {mix_order} not recognized.")
-
-        if mix and (mix_order == "before" or mix_order == "both"):
-            self.mixing(container=destination, mix=mix)
+        if self.volume - volume < 0:
+            self.protocol_logger.error(
+                f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) does not have enough volume to dispense {volume} uL! Cancelled dispensing step."
+            )
+            return
 
         self.http_api.dispense(
             pipette_id=self.PIPETTE_ID,
@@ -297,8 +222,6 @@ class Pipette:
             offset=self.OFFSET,
             flow_rate=flow_rate,
         )
-        if mix and (mix_order == "after" or mix_order == "both"):
-            self.mixing(container=destination, mix=mix)
         if blow_out:
             self.blow_out(container=destination)
         if touch_tip:
@@ -320,19 +243,17 @@ class Pipette:
         source: Container,
         destination: Container,
         touch_tip=False,
-        mix=None,
         blow_out=False,
         update_info = True
     ):
         self.logger.info(
             f"Transferring {volume} uL from {source.WELL_ID} to well {destination.WELL_ID} with {self.MOUNT} pipette."
         )
-        self.aspirate(volume=volume, source=source, touch_tip=touch_tip, mix=mix, update_info=update_info)
+        self.aspirate(volume=volume, source=source, touch_tip=touch_tip, update_info=update_info)
         self.dispense(
             volume=volume,
             destination=destination,
             touch_tip=touch_tip,
-            mix=mix,
             blow_out=blow_out,
             update_info=update_info
         )
@@ -371,7 +292,7 @@ class Pipette:
             offset=offset,
         )
 
-    def touch_tip(self, container: Container, repeat=1):
+    def touch_tip(self, container: Container, repeat: int = 1):
         if not self.has_tip and not self.has_needle:
             self.logger.error("No tip or needle attached to perform touch_tip!")
             return
@@ -428,13 +349,21 @@ class Pipette:
 
         self.logger.info(f"Touched tip performed, repeated {repeat} times")
 
-    def mixing(self, container: Container, mix: any):
-        mix_order, volume_mix, repeat_mix = mix
-        for n in range(repeat_mix):
+    def mixing(self, container: Container, volume_mix: float, repeat: int = 1, touch_tip=True):
+        self.logger.info(
+            f"Start with mixing in {container.WELL_ID}, with volume {volume_mix} uL, repeated {repeat} times"
+        )
+        if volume_mix > self.MAX_VOLUME:
+            self.logger.warning(f"Too large volume ({volume_mix} uL) for {self.PIPETTE_NAME}. Skipping mixing step.")
+            return
+        
+        for _ in range(repeat):
             self.aspirate(volume=volume_mix, source=container, log=False, update_info=False)
             self.dispense(volume=volume_mix, destination=container, log=False, update_info=False)
+        if touch_tip:
+            self.touch_tip(container=container)
         self.logger.info(
-            f"Done with mixing in {container.WELL_ID} with order {mix_order}, with volume {volume_mix} uL, repeated {repeat_mix} times"
+            f"Done with mixing in {container.WELL_ID}, with volume {volume_mix} uL, repeated {repeat} times"
         )
 
     def blow_out(self, container: Container):
@@ -444,22 +373,21 @@ class Pipette:
             well=container.WELL,
             offset=self.OFFSET,
         )
-        # self.logger.info(f"blow out done in container {container.WELL_ID}")
 
     def air_gap(self, air_volume: float):
-        if not self.has_tip and not self.has_needle:
-            self.logger.error("No tip/needle attached to perform air_gap!")
+        if not self.has_tip:
+            self.logger.error("No tip attached to perform air_gap!")
             return
 
         if air_volume + self.volume > self.MAX_VOLUME:
             self.logger.warning("Air gap exceeds pipette capacity!")
-            # return
 
         if self.last_source == None:
             self.logger.error(
                 "No source location found, needed to perform air gap!"
             )
             return
+        
         height_percentage = 0.05
         if self.last_source.CONTAINER_TYPE == "Plate well":
             height_percentage = 1 # needed as plate height is standard 2 mm at the moment #TODO change?
@@ -478,14 +406,11 @@ class Pipette:
             f"Air gap of {air_volume} uL performed in {self.MOUNT} pipette."
         )
 
-    def remove_air_gap(self, at_drop_stage: bool = False):
-        #TODO fix for pdt
-        if not self.has_tip and not self.has_needle:
+    def remove_air_gap(self):
+        if not self.has_tip:
             self.logger.error("No tip/needle attached to remove air_gap!")
             return
-
-        if at_drop_stage:
-            container = self.CONTAINERS["drop_stage"]
+        
         else:
             if self.last_destination is not None:
                 container = self.last_destination
@@ -496,6 +421,7 @@ class Pipette:
                     "No source or destination location found, needed to remove air gap!"
                 )
                 return
+            
         height_percentage = 0.05
         if container.CONTAINER_TYPE == "Plate Well":
             height_percentage = 1
@@ -511,43 +437,6 @@ class Pipette:
         )
         self.logger.info(f"Air gap of {self.air_gap_volume} uL removed in {self.MOUNT} pipette.")
         self.air_gap_volume = 0
-
-    # def clean_on_sponge(self):
-    #     if not self.has_tip and not self.has_needle:
-    #         self.logger.error("No tip or needle attached to clean on sponge!")
-    #         return
-    #     try:
-    #         sponge = self.CONTAINERS["sponge"]
-    #     except KeyError:
-    #         self.logger.error("No sponge container found!")
-    #         return
-
-    #     self.http_api.move_to_well(
-    #         pipette_id=self.PIPETTE_ID,
-    #         labware_id=sponge.LABWARE_ID,
-    #         well=sponge.well,
-    #         offset=self.OFFSET,
-    #     )
-    #     for i in range(3):
-    #         offset = self.OFFSET.copy()
-    #         offset["z"] -= 3
-
-    #         self.http_api.move_to_well(
-    #             pipette_id=self.PIPETTE_ID,
-    #             labware_id=sponge.LABWARE_ID,
-    #             well=sponge.well,
-    #             offset=offset,
-    #             speed=30,
-    #         )
-    #         self.http_api.move_to_well(
-    #             pipette_id=self.PIPETTE_ID,
-    #             labware_id=sponge.LABWARE_ID,
-    #             well=sponge.well,
-    #             offset=self.OFFSET,
-    #             speed=30,
-    #         )
-    #     self.logger.info("Tip/needle cleaned on sponge.")
-    #     sponge.update_well()
 
     def __str__(self):
         return f"""
