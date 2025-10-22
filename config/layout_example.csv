@@ -1,0 +1,5 @@
+﻿labware file,labware name,function,solution 1,concentration 1,solution 2,concentration 2,deck position,well,initial volume (mL)
+opentrons_96_tiprack_300ul,"tips P300, 1",tips,,,,,1,,
+sarstedt10_96_tiprack_20ul,"tips P20, 1",tips,,,,,4,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,water,pure,,,2,A3,50
+greinerblackwalls_96_wellplate_392ul,plate analysis,container,SDS,10,CTAB,1,3,A1,0.15

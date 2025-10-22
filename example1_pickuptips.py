@@ -3,6 +3,7 @@ from src.opentrons.http_api import HttpAPI
 from src.opentrons.config import Config
 
 settings = load_settings(file_path="config/settings.json")
+settings['OUTPUT_FOLDER'] = "examples/example1"
 
 api = HttpAPI(settings=settings)
 api.initialise()
@@ -13,7 +14,8 @@ containers = config.load_containers()
 left_pipette, right_pipette = config.load_pipettes()
 
 api.home()
-
 left_pipette.pick_up_tip()
-left_pipette.transfer(volume=100, source=containers["2A5"], destination=containers["3A1"], touch_tip=True) # should give error
 left_pipette.drop_tip()
+
+right_pipette.pick_up_tip()
+right_pipette.drop_tip()

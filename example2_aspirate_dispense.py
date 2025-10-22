@@ -3,6 +3,7 @@ from src.opentrons.http_api import HttpAPI
 from src.opentrons.config import Config
 
 settings = load_settings(file_path="config/settings.json")
+settings['OUTPUT_FOLDER'] = "examples/example2"
 
 api = HttpAPI(settings=settings)
 api.initialise()
