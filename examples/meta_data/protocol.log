@@ -186,3 +186,10 @@
 2025-10-22 11:46:23,704 - INFO - Labware loaded successfully.
 2025-10-22 11:46:23,710 - INFO - Containers loaded successfully.
 2025-10-22 11:46:27,427 - INFO - Pipettes loaded successfully.
+2025-10-22 11:47:13,981 - INFO - Protocol uploaded succesfully.
+2025-10-22 11:47:20,534 - INFO - Run created succesfully.
+2025-10-22 11:47:21,640 - INFO - All custom labware definitions added.
+2025-10-22 11:47:22,025 - INFO - Labware loaded successfully.
+2025-10-22 11:47:22,029 - INFO - Containers loaded successfully.
+2025-10-22 11:47:25,764 - INFO - Pipettes loaded successfully.
+2025-10-22 11:47:25,784 - INFO - saved final state containers to a csv file.
