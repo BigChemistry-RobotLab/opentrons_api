@@ -6,7 +6,10 @@
 # Packages
 from typing import List, Dict
 
-def get_well_ids_compounds(containers: Dict, compound: str, type_list: List[str] = ["Falcon tube 50 mL", "Falcon tube 15 mL", "Eppendorf 1.5 mL"]) -> List[str]:
+# Custom packages
+from src.opentrons.containers import Container
+
+def get_well_ids_compounds(containers: Dict[str, Container], compound: str, type_list: List[str] = ["Falcon tube 50 mL", "Falcon tube 15 mL", "Eppendorf 1.5 mL"]) -> List[str]:
     """
     Find well IDs containing a specific compound in containers of specified types.
     
@@ -52,3 +55,35 @@ def get_plate_ids(location: int, rows: int = 8, cols: int = 12) -> List[str]:
             well_id = f"{location}{letter}{number}"
             well_ids.append(well_id)
     return well_ids
+
+def get_well_id_compound_concentration(
+        containers: Dict[str, Container],
+        compound: str,
+        target_conc: float,
+        type_list: List[str] = ["Falcon tube 50 mL", "Falcon tube 15 mL", "Eppendorf 1.5 mL"],
+    ) -> str:
+    """
+    Find well ID containing a pure compound with concentration closest to target.
+    
+    Args:
+        containers: Dictionary of container objects
+        compound: Name of compound to search for
+        target_conc: Target concentration to match
+        type_list: List of container types to search in
+    
+    Returns:
+        Well ID of container with concentration closest to target
+    """
+
+    candidate_well_ids = get_well_ids_compounds(containers, compound, type_list)
+
+    diffs_target_conc = []
+    for candidate_well_id in candidate_well_ids:
+        conc = float(containers[candidate_well_id].content[compound])
+        diffs_target_conc.append(abs(target_conc-conc))
+
+    # Find index of minimum difference
+    idx_min = diffs_target_conc.index(min(diffs_target_conc))
+
+    # Return well ID with closest concentration
+    return candidate_well_ids[idx_min]

@@ -24,5 +24,5 @@ api.home()
 formulator.fill_plate(well_volume=100, well_id_stock="2A3", plate_location=6, rows=1, cols=2)
 
 # save metadata
-config.save_containers()
+config.save_layout_final()
 save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

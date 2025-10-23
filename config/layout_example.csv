@@ -1,103 +1,105 @@
-﻿labware file,labware name,function,compound 1,concentration 1,compound 2,concentration 2,deck position,well,initial volume (mL)
-opentrons_96_tiprack_300ul,"tips P300, 1",tips,,,,,1,,
-sarstedt10_96_tiprack_20ul,"tips P20, 1",tips,,,,,4,,
-3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,water,pure,,,2,A3,50
-3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,SDS,10,,,2,B1,10
-3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,CTAB,1,,,2,B2,10
-3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,C12E3,0.1,,,2,B3,10
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,A12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,B12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,C12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,D12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,E12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,F12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,G12,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H1,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H2,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H3,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H4,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H5,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H6,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H7,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H8,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H9,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H10,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H11,0
-greinerblackwalls_96_wellplate_392ul,plate wash,container,empty,n.a.,,,6,H12,0
+﻿labware file,labware name,function,deck position,well,initial volume (mL),compound 1,concentration 1,compound 2,concentration 2
+opentrons_96_tiprack_300ul,"tips P300, 1",tips,1,,,,,,
+sarstedt10_96_tiprack_20ul,"tips P20, 1",tips,4,,,,,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,A1,10,SDS,1,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,A2,10,SDS,1,CTAB,5
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,A3,50,water,pure,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,B1,10,SDS,10,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,B2,10,CTAB,1,,
+3dprinted_50_tuberack_50000ul,tube rack 50 mL,container,2,B3,10,C12E3,0.1,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,A12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,B12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,C12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,D12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,E12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,F12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,G12,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H1,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H2,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H3,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H4,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H5,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H6,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H7,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H8,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H9,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H10,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H11,0,empty,n.a.,,
+greinerblackwalls_96_wellplate_392ul,plate,container,6,H12,0,empty,n.a.,,

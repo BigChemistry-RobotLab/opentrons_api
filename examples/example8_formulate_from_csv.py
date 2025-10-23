@@ -1,12 +1,14 @@
+import pandas as pd
 from src.utils.load_save_functions import load_settings, save_settings
 from src.opentrons.http_api import HttpAPI
 from src.opentrons.config import Config
-from src.utils.search_containers import get_well_ids_compounds
+from src.opentrons.formulater import Formulater
 
-# import settings and set output folder
-example_name = "example4"
+# import settings, set output folder and import formulation info
+example_name = "example7"
 settings = load_settings(file_path="config/settings.json")
-settings['OUTPUT_FOLDER'] = f"examples/{example_name}"
+settings["OUTPUT_FOLDER"] = f"examples/{example_name}"
+formulation_info = pd.read_csv("config/formulation_info_example.csv", delimiter='\t')
 
 # initialise platform
 api = HttpAPI(settings=settings)
@@ -15,20 +17,22 @@ config = Config(settings=settings, http_api=api)
 labware = config.load_labware()
 containers = config.load_containers()
 left_pipette, right_pipette = config.load_pipettes()
+formulator = Formulater(
+    settings=settings,
+    left_pipette=left_pipette,
+    right_pipette=right_pipette,
+    containers=containers,
+)
 
 # home robot
 api.home()
 
-# set compounds to transfer
-compounds = ["SDS", "CTAB", "C12E3"]
-
 # protocol
-for compound in compounds:
-    well_id_compound = get_well_ids_compounds(containers=containers, compound=compound)[0]
-    right_pipette.pick_up_tip()
-    right_pipette.transfer(volume=100, source=containers[well_id_compound], destination=containers["6A1"])
-    right_pipette.drop_tip()
+formulator.formulate_from_csv(
+    formulation_info=formulation_info,
+    mix_repeats=2
+)
 
-# save meta data
-config.save_containers()
+# save metadata
+config.save_layout_final()
 save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

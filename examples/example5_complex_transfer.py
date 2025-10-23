@@ -26,5 +26,5 @@ formulator.complex_transfer(volume=100, source=containers["2A3"], destination=co
 formulator.complex_transfer(volume=1000, source=containers["2A3"], destination=containers["2B1"])
 
 # save meta data
-config.save_containers()
+config.save_layout_final()
 save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

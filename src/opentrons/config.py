@@ -33,7 +33,7 @@ class Config:
             file_path=f'{self.settings["OUTPUT_FOLDER"]}/meta_data',
         )
         # save config file in output folder
-        self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/meta_data/layout.csv")
+        self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/meta_data/layout_initial.csv", index=False)
 
     def load_pipettes(self):
         try:
@@ -175,31 +175,101 @@ class Config:
             )
             return None
 
-    def save_containers(self, filename: str = 'containers_final_config'):
+    def save_layout_final(self, layout_filename: str = 'layout_final'):
+        """
+        Update the layout DataFrame with final container state (volumes and
+        compound/concentration columns) and write the updated layout to CSV.
+
+        - Dynamically adds compound N / concentration N columns to match the
+          maximum number of compounds found in any container.
+        - Writes numeric concentrations as floats and leaves missing
+          concentrations as NaN to avoid dtype warnings.
+
+        vibe coded!
+        """
+        # collect summary info and determine max number of compounds across containers
         data = []
         max_compounds = 0
 
-        for well_id in self.containers:
-            container = self.containers[well_id]
-            row = {key: vars(container).get(key, '') for key in vars(container) if key  in ['WELL', 'LOCATION', 'LABWARE_NAME', 'volume_mL']}
-            
-            if 'content' in vars(container):
+        for well_id, container in (self.containers or {}).items():
+            row = {
+                key: vars(container).get(key, "")
+                for key in vars(container)
+                if key in ["WELL", "LOCATION", "LABWARE_NAME", "volume_mL"]
+            }
+            if hasattr(container, "content") and isinstance(container.content, dict):
                 max_compounds = max(max_compounds, len(container.content))
-                for i in range(1, max_compounds + 1):
-                    compound_key = f'compound {i}'
-                    concentration_key = f'concentration {i}'
-                    if i <= len(container.content):
-                        compound_name = list(container.content.keys())[i - 1]
-                        row[compound_key] = compound_name
-                        row[concentration_key] = container.content[compound_name]
-                    else:
-                        row[compound_key] = ''
-                        row[concentration_key] = ''
             data.append(row)
-        df = pd.DataFrame(data)
-        df.to_csv(f'{self.settings["OUTPUT_FOLDER"]}/meta_data/{filename}.csv', index=False)
 
-        self.logger.info("Saved final state containers to a csv file.")
+        # build container dataframe (optional save point if needed)
+        df = pd.DataFrame(data)
+
+        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/meta_data'
+        os.makedirs(out_folder, exist_ok=True)
+
+        if self.LAYOUT is None:
+            self.logger.error("No layout loaded; cannot update layout CSV.")
+            return
+
+        updated = self.LAYOUT.copy()
+        for col in updated.columns:
+            cname = col.lower().strip()
+            if cname.startswith("compound"):
+                updated[col] = updated[col].astype(object)
+            elif cname.startswith("concentration"):
+                updated[col] = pd.to_numeric(updated[col], errors="coerce")
+
+        # detect how many compound/concentration columns already exist
+        existing_compounds = [c for c in updated.columns if c.lower().strip().startswith("compound")]
+        existing_concs = [c for c in updated.columns if c.lower().strip().startswith("concentration")]
+        existing_max = max(len(existing_compounds), len(existing_concs))
+
+        # add missing columns up to max_compounds (compound = text, concentration = numeric)
+        for i in range(existing_max + 1, max_compounds + 1):
+            updated[f'compound {i}'] = ""
+            updated[f'concentration {i}'] = np.nan
+
+        # update each row from containers
+        for idx in updated.index:
+            try:
+                labware_name = updated.at[idx, "labware name"]
+            except Exception:
+                continue
+
+            labware_info = self.labware.get(labware_name) if self.labware else None
+            if not labware_info:
+                continue
+
+            location = labware_info["location"]
+            well = updated.at[idx, "well"]
+            well_id = f"{location}{well}"
+
+            container = (self.containers or {}).get(well_id)
+            if not container:
+                continue
+
+            # update initial volume column if present in layout
+            if "initial volume (mL)" in updated.columns:
+                updated.at[idx, "initial volume (mL)"] = container.volume_mL
+
+            # clear compound/concentration cells for this row up to max_compounds
+            for i in range(1, max_compounds + 1):
+                updated.at[idx, f'compound {i}'] = ""
+                updated.at[idx, f'concentration {i}'] = np.nan
+
+            # write container content into compound / concentration columns
+            if hasattr(container, "content") and isinstance(container.content, dict):
+                for i, (compound_name, conc) in enumerate(container.content.items(), start=1):
+                    updated.at[idx, f'compound {i}'] = compound_name
+                    try:
+                        updated.at[idx, f'concentration {i}'] = float(conc)
+                    except Exception:
+                        updated.at[idx, f'concentration {i}'] = np.nan
+
+        # Save updated layout CSV
+        updated.to_csv(f'{out_folder}/{layout_filename}.csv', index=False)
+        self.logger.info("Saved final layout to a csv file.")
+
 
     def _find_tips_info(self, pipette_name: str):
 

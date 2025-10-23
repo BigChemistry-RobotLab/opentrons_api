@@ -36,5 +36,5 @@ formulator.serial_dilution(
 )
 
 # save metadata
-config.save_containers()
+config.save_layout_final()
 save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")

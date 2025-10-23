@@ -26,5 +26,5 @@ right_pipette.dispense(volume=100, destination=containers["6A1"], touch_tip=True
 right_pipette.drop_tip()
 
 # save meta data
-config.save_containers()
+config.save_layout_final()
 save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")
