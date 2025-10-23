@@ -1,3 +1,2 @@
-well_id	water	SDS
-6A1	100	50
-6A2	100	100
+﻿well_id,SDS_1,water
+6A1,100,100

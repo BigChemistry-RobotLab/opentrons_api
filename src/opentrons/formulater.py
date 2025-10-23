@@ -5,7 +5,11 @@ import pandas as pd
 from src.opentrons.pipette import Pipette
 from src.opentrons.containers import Container
 from src.utils.logger import Logger
-from src.utils.search_containers import get_plate_ids, get_well_ids_compounds
+from src.utils.search_containers import (
+    get_plate_ids,
+    get_well_id_compound_concentration,
+    get_well_ids_compounds
+)
 
 
 class Formulater:
@@ -87,10 +91,10 @@ class Formulater:
         container: Container,
         mix_repeats: int = 3,
         mix_fraction: float = 0.5,
-        drop_tip: bool = True    
+        drop_tip: bool = True,
     ) -> None:
-        
-        mix_volume = container.volume_mL*1000*mix_fraction
+
+        mix_volume = container.volume_mL * 1000 * mix_fraction
 
         # Determine which pipette has the largest volume
         small_pipette, large_pipette = (
@@ -107,11 +111,7 @@ class Formulater:
             pipette = large_pipette
             mix_volume = large_pipette.MAX_VOLUME
         pipette.pick_up_tip()
-        pipette.mixing(
-            container=container,
-            volume_mix=mix_volume,
-            repeat=mix_repeats
-        )
+        pipette.mixing(container=container, volume_mix=mix_volume, repeat=mix_repeats)
         if drop_tip:
             pipette.drop_tip()
 
@@ -145,7 +145,9 @@ class Formulater:
         )
 
         # Select appropriate pipette based on volume
-        if volume <= small_pipette.MAX_VOLUME:
+        if volume == 0:
+            return
+        elif volume <= small_pipette.MAX_VOLUME:
             pipette = small_pipette
             n_transfers = 1
         elif volume <= large_pipette.MAX_VOLUME:
@@ -185,10 +187,7 @@ class Formulater:
 
         # Optional mixing step
         if mix_repeat:
-            self.complex_mixing(
-                container=destination,
-                mix_repeats=mix_repeat
-            )
+            self.complex_mixing(container=destination, mix_repeats=mix_repeat)
 
         # Drop tip if requested
         if drop_tip:
@@ -276,26 +275,44 @@ class Formulater:
         self.drop_tips_pipettes()
         self.logger.info("End of serial dilution.\n")
 
-    def formulate_from_csv(self, formulation_info: pd.DataFrame, mix_repeats: int = None):
+    def formulate_from_csv(
+        self,
+        stock_info: pd.DataFrame,
+        formulation_info: pd.DataFrame,
+        mix_repeats: int = None,
+    ):
 
-        stock_solutions = formulation_info.columns[1:].values
+        stock_ids = formulation_info.columns[1:].values
 
-        for stock_solution in stock_solutions:
-            well_ids = get_well_ids_compounds(
-                containers=self.containers,
-                compound=stock_solution,
-                type_list=["Falcon tube 50 mL", "Falcon tube 15 mL"],
-            )
-            if len(well_ids) != 1:
-                self.logger.error(
-                    f"There is not a single stock solution corresponding to the stock solution name: {stock_solution}. The length of the list of well_IDs found is {len(well_ids)}"
-                )
+        for stock_id in stock_ids:
+            if stock_id == "water":
+                compound = "water"
+                concentration = "pure"
+                stock_well_id = get_well_ids_compounds(containers=self.containers, compound="water")[0]
+
             else:
-                stock_well_id = well_ids[0]
+                compound, concentration = stock_info.loc[
+                    stock_info["ID"] == stock_id, ["compound", "concentration"]
+                ].iloc[0]
+                stock_well_id = get_well_id_compound_concentration(
+                    containers=self.containers,
+                    compound=compound,
+                    target_conc=float(concentration),
+                )
+                print(self.containers["6A1"])
 
+
+
+            self.logger.info(
+                f"Solution transfer details:\n"
+                f"- Stock ID: {stock_id}\n"
+                f"- Well ID: {stock_well_id}\n"
+                f"- Compound: {compound}\n"
+                f"- Concentration: {concentration} mM\n"
+                )
             for idx, row in formulation_info.iterrows():
                 target_well_id = row["well_id"]
-                stock2target_volume = row[stock_solution]
+                stock2target_volume = row[stock_id]
                 self.complex_transfer(
                     volume=stock2target_volume,
                     source=self.containers[stock_well_id],
@@ -303,9 +320,11 @@ class Formulater:
                     drop_tip=False,
                 )
             self.drop_tips_pipettes()
-        
-        #mixing
+
+        # mixing
         if mix_repeats:
             for idx, row in formulation_info.iterrows():
                 well_id_mix = row["well_id"]
-                self.complex_mixing(container=self.containers[well_id_mix], mix_repeats=mix_repeats)
+                self.complex_mixing(
+                    container=self.containers[well_id_mix], mix_repeats=mix_repeats
+                )

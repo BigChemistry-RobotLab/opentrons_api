@@ -5,10 +5,11 @@ from src.opentrons.config import Config
 from src.opentrons.formulater import Formulater
 
 # import settings, set output folder and import formulation info
-example_name = "example7"
+example_name = "example8"
 settings = load_settings(file_path="config/settings.json")
 settings["OUTPUT_FOLDER"] = f"examples/{example_name}"
-formulation_info = pd.read_csv("config/formulation_info_example.csv", delimiter='\t')
+stock_info = pd.read_csv("config/stock_info_example.csv")
+formulation_info = pd.read_csv("config/formulation_info_example.csv")
 
 # initialise platform
 api = HttpAPI(settings=settings)
@@ -29,8 +30,9 @@ api.home()
 
 # protocol
 formulator.formulate_from_csv(
+    stock_info=stock_info,
     formulation_info=formulation_info,
-    mix_repeats=2
+    # mix_repeats=2
 )
 
 # save metadata

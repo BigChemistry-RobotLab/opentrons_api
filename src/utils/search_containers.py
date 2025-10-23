@@ -1,5 +1,5 @@
-#TODO
-#- logger error? Probably higher up
+# TODO
+# - logger error? Probably higher up
 
 ## Imports
 
@@ -9,18 +9,29 @@ from typing import List, Dict
 # Custom packages
 from src.opentrons.containers import Container
 
-def get_well_ids_compounds(containers: Dict[str, Container], compound: str, type_list: List[str] = ["Falcon tube 50 mL", "Falcon tube 15 mL", "Eppendorf 1.5 mL"]) -> List[str]:
+
+def get_well_ids_compounds(
+    containers: Dict[str, Container],
+    compound: str,
+    type_list: List[str] = [
+        "Falcon tube 50 mL",
+        "Falcon tube 15 mL",
+        "Eppendorf 1.5 mL",
+        "Glass Vial",
+        "Plate well",
+    ],
+) -> List[str]:
     """
     Find well IDs containing a specific compound in containers of specified types.
-    
+
     Args:
         containers: Dictionary of container objects
         compound: Name of compound to search for
         type_list: List of container types to search in
-    
+
     Returns:
         List of well IDs containing only the specified compound, so no mixture are returned.
-    
+
     Raises:
         ValueError: If no matching containers are found
     """
@@ -31,11 +42,14 @@ def get_well_ids_compounds(containers: Dict[str, Container], compound: str, type
             # Check if container has only the specified compound
             if compound in compounds and len(compounds) == 1:
                 well_ids.append(container.WELL_ID)
-    
+
     if not well_ids:
-        raise ValueError(f"No containers of type {type_list} found containing only '{compound}'")
-    
+        raise ValueError(
+            f"No containers of type {type_list} found containing only '{compound}'"
+        )
+
     return well_ids
+
 
 def get_plate_ids(location: int, rows: int = 8, cols: int = 12) -> List[str]:
     """
@@ -56,21 +70,28 @@ def get_plate_ids(location: int, rows: int = 8, cols: int = 12) -> List[str]:
             well_ids.append(well_id)
     return well_ids
 
+
 def get_well_id_compound_concentration(
-        containers: Dict[str, Container],
-        compound: str,
-        target_conc: float,
-        type_list: List[str] = ["Falcon tube 50 mL", "Falcon tube 15 mL", "Eppendorf 1.5 mL"],
-    ) -> str:
+    containers: Dict[str, Container],
+    compound: str,
+    target_conc: float,
+    type_list: List[str] = [
+        "Falcon tube 50 mL",
+        "Falcon tube 15 mL",
+        "Eppendorf 1.5 mL",
+        "Glass Vial",
+        "Plate well",
+    ],
+) -> str:
     """
     Find well ID containing a pure compound with concentration closest to target.
-    
+
     Args:
         containers: Dictionary of container objects
         compound: Name of compound to search for
         target_conc: Target concentration to match
         type_list: List of container types to search in
-    
+
     Returns:
         Well ID of container with concentration closest to target
     """
@@ -80,7 +101,7 @@ def get_well_id_compound_concentration(
     diffs_target_conc = []
     for candidate_well_id in candidate_well_ids:
         conc = float(containers[candidate_well_id].content[compound])
-        diffs_target_conc.append(abs(target_conc-conc))
+        diffs_target_conc.append(abs(target_conc - conc))
 
     # Find index of minimum difference
     idx_min = diffs_target_conc.index(min(diffs_target_conc))
