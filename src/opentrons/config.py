@@ -32,6 +32,8 @@ class Config:
             name="protocol",
             file_path=f'{self.settings["OUTPUT_FOLDER"]}/meta_data',
         )
+        # save config file in output folder
+        self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/meta_data/layout.csv")
 
     def load_pipettes(self):
         try:

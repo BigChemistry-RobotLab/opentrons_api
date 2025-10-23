@@ -32,7 +32,6 @@ class Pipette:
 
         # dynamic attributes
         self.has_tip = False
-        self.has_needle = False
         self.volume = 0
         self.well_index = 0
         self.last_source = None
@@ -81,9 +80,6 @@ class Pipette:
         if not self.has_tip:
             self.logger.error("Pipette does not have a tip to drop!")
             return
-
-        if self.has_needle:
-            self.logger.warning("Pipette has needle, which should be returned.")
 
         self.http_api.drop_tip(pipette_id=self.PIPETTE_ID)
         self.logger.info(
@@ -153,9 +149,9 @@ class Pipette:
     ):
 
         # check if pipette has tip
-        if not self.has_tip and not self.has_needle:
+        if not self.has_tip:
             self.logger.error(
-                f"{self.MOUNT.capitalize()} pipette ({self.PIPETTE_NAME}) does not have a tip or needle! Cancelled aspirating step."
+                f"{self.MOUNT.capitalize()} pipette ({self.PIPETTE_NAME}) does not have a tip! Cancelled aspirating step."
             )
             return
 
@@ -201,9 +197,9 @@ class Pipette:
         log=True,
         update_info=True,
     ):
-        if not self.has_tip and not self.has_needle:
+        if not self.has_tip:
             self.logger.error(
-                f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) does not have a tip or needle! Cancelled dispensing step."
+                f"{self.MOUNT} pipette ({self.PIPETTE_NAME}) does not have a tip! Cancelled dispensing step."
             )
             return
 
@@ -243,6 +239,8 @@ class Pipette:
         self.logger.info(
             f"Transferring {volume} uL from {source.WELL_ID} to well {destination.WELL_ID} with {self.MOUNT} pipette."
         )
+        if not self.has_tip:
+            self.pick_up_tip()
         self.aspirate(volume=volume, source=source, touch_tip=touch_tip, update_info=update_info)
         self.dispense(
             volume=volume,
@@ -287,9 +285,10 @@ class Pipette:
         )
 
     def touch_tip(self, container: Container, repeat: int = 1):
-        if not self.has_tip and not self.has_needle:
-            self.logger.error("No tip or needle attached to perform touch_tip!")
+        if not self.has_tip:
+            self.logger.error("No tip attached to perform touch_tip!")
             return
+        
         if container.CONTAINER_TYPE != "Plate well":
             percentage = 0.05
             depth = (
@@ -402,7 +401,7 @@ class Pipette:
 
     def remove_air_gap(self):
         if not self.has_tip:
-            self.logger.error("No tip/needle attached to remove air_gap!")
+            self.logger.error("No tip attached to remove air_gap!")
             return
         
         else:
@@ -439,7 +438,6 @@ class Pipette:
         Mount: {self.MOUNT}
         Pipette name: {self.PIPETTE_NAME}
         Has tip: {self.has_tip}
-        Has needle: {self.has_needle}
         Current volume: {self.volume} uL
         Air gap volume: {self.air_gap_volume} uL
         """

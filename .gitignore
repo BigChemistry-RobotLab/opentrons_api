@@ -1,4 +1,5 @@
 *.pyc
+playbook.ipynb
 
 # ignore all entries inside examples (files and subdirectories)
 examples/*
