@@ -3,7 +3,17 @@ playbook.ipynb
 
 # ignore all entries inside examples (files and subdirectories)
 examples/*
+data/*
 
 # keep the examples directory and any .py files in its root
 !examples/
 !examples/*.py
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Editable install / build artifacts
+*.egg-info/
+dist/
+build/

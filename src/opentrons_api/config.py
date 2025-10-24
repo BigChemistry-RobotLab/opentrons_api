@@ -8,14 +8,49 @@ import pandas as pd
 import os
 
 ## Custom code
-from src.opentrons.containers import *
-from src.opentrons.pipette import Pipette
-from src.utils.logger import Logger
-from src.opentrons.http_api import HttpAPI
+from opentrons_api.containers import *
+from opentrons_api.pipette import Pipette
+from opentrons_api.logger import Logger
+from opentrons_api.http_api import HttpAPI
 
 
 class Config:
+    """
+    Configuration handler for loading labware, pipettes, and containers.
+
+    This class is responsible for:
+    - Loading pipettes, type and mount specified in the settings
+    - Loading labware and containers according to a configuration layout (csv file)
+    - Saving the final layout to a csv file.
+
+    Attributes:
+        http_api (HttpAPI): Instance of HttpAPI used to communicate with the robot.
+        settings (dict): Configuration dictionary containing paths, robot type, and pipette names.
+        CUSTOM_LABWARE_FOLDER (str): Folder path for custom labware definitions.
+        ROBOT_TYPE (str): Robot type, e.g., 'OT2' or 'Flex'.
+        CONFIG_FILEPATH (str): Path to the configuration CSV file.
+        LAYOUT (pd.DataFrame): DataFrame representing the initial protocol layout.
+        RIGHT_PIPETTE_NAME (str): Name of the right pipette.
+        LEFT_PIPETTE_NAME (str): Name of the left pipette.
+        right_pipette_id (str | None): Loaded right pipette ID.
+        left_pipette_id (str | None): Loaded left pipette ID.
+        labware (dict): Loaded labware objects keyed by labware name.
+        containers (dict): Loaded container objects keyed by well ID.
+        logger (Logger): Logger instance for protocol events.
+    """
     def __init__(self, settings: dict, http_api: HttpAPI):
+        """
+        Initialize the configuration with settings and an HttpAPI instance.
+
+        Args:
+            settings (dict): Dictionary containing configuration parameters.
+            http_api (HttpAPI): Instance to interact with the robot.
+        
+        Actions:
+            - Reads layout CSV file into `self.LAYOUT`.
+            - Initializes logger.
+            - Saves initial layout CSV in output folder.
+        """
         self.http_api = http_api
         self.settings = settings
         self.CUSTOM_LABWARE_FOLDER = self.settings["CUSTOM_LABWARE_FOLDER"]
@@ -36,6 +71,12 @@ class Config:
         self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/meta_data/layout_initial.csv", index=False)
 
     def load_pipettes(self):
+        """
+        Load the left and right pipettes on the robot and return their Pipette instances.
+
+        Returns:
+            tuple(Pipette, Pipette) | None: Left and right Pipette instances if successful, None on failure.
+        """
         try:
             self.right_pipette_id = self.http_api.load_pipette(
                 name=self.RIGHT_PIPETTE_NAME, mount="right"
@@ -67,6 +108,16 @@ class Config:
             return None
 
     def load_labware(self):
+        """
+        Load all labware on the deck according to the protocol layout.
+
+        Returns:
+            dict: Dictionary of labware info keyed by labware name.
+        
+        Notes:
+            - Uses `self._check_if_custom_labware` to determine custom labware.
+            - Stores loaded labware in `self.labware`.
+        """
         #TODO - check if no labware occupies same spot
         layout = self.LAYOUT
         labware = {}
@@ -104,6 +155,15 @@ class Config:
             self.logger.error(f"Error loading labware: {e}")
 
     def load_containers(self):
+        """
+        Initialize container objects for each well in the protocol layout.
+
+        Returns:
+            dict: Dictionary of container objects keyed by well ID.
+        
+        Notes:
+            - Uses `_find_type` to determine the correct container class.
+        """
         try:
             containers = {}
             layout = self.LAYOUT
@@ -142,50 +202,17 @@ class Config:
             self.logger.error(f"Error loading containers: {e}")
             return None
 
-    def _load_config_file(self):
-        try:
-            return pd.read_csv(self.CONFIG_FILEPATH)
-        except FileNotFoundError:
-            self.logger.error(
-                f"Configuration file not found at {self.CONFIG_FILEPATH}"
-            )
-            return None
-
-    def _check_if_custom_labware(self, labware_file: str) -> bool:
-        list_of_custom_labware = os.listdir(self.CUSTOM_LABWARE_FOLDER)
-        for custom_labware in list_of_custom_labware:
-            if labware_file == custom_labware[:-5]:
-                return True
-        return False
-
-    def _find_type(self, labware_name):
-        if "tube rack 15 mL" in labware_name:
-            return FalconTube15
-        elif "glass vial rack" in labware_name:
-            return GlassVial
-        elif "tube rack 50 mL" in labware_name:
-            return FalconTube50
-        elif "eppendorf rack" in labware_name:
-            return Eppendorf
-        elif "plate" in labware_name:
-            return PlateWell
-        else:
-            self.logger.warning(
-                f"labware {labware_name} is container, but type is not found!"
-            )
-            return None
-
     def save_layout_final(self, layout_filename: str = 'layout_final'):
         """
-        Update the layout DataFrame with final container state (volumes and
-        compound/concentration columns) and write the updated layout to CSV.
+        Save the final layout CSV including updated container volumes and compounds.
 
-        - Dynamically adds compound N / concentration N columns to match the
-          maximum number of compounds found in any container.
-        - Writes numeric concentrations as floats and leaves missing
-          concentrations as NaN to avoid dtype warnings.
-
-        vibe coded!
+        Args:
+            layout_filename (str): Filename for the output CSV (default: 'layout_final').
+        
+        Notes:
+            - Dynamically adds compound and concentration columns to match maximum compounds.
+            - Writes numeric concentrations as floats and missing values as NaN.
+            - Vibe coded
         """
         # collect summary info and determine max number of compounds across containers
         data = []
@@ -270,6 +297,38 @@ class Config:
         updated.to_csv(f'{out_folder}/{layout_filename}.csv', index=False)
         self.logger.info("Saved final layout to a csv file.")
 
+    def _load_config_file(self):
+        try:
+            return pd.read_csv(self.CONFIG_FILEPATH)
+        except FileNotFoundError:
+            self.logger.error(
+                f"Configuration file not found at {self.CONFIG_FILEPATH}"
+            )
+            return None
+
+    def _check_if_custom_labware(self, labware_file: str) -> bool:
+        list_of_custom_labware = os.listdir(self.CUSTOM_LABWARE_FOLDER)
+        for custom_labware in list_of_custom_labware:
+            if labware_file == custom_labware[:-5]:
+                return True
+        return False
+
+    def _find_type(self, labware_name):
+        if "tube rack 15 mL" in labware_name:
+            return FalconTube15
+        elif "glass vial rack" in labware_name:
+            return GlassVial
+        elif "tube rack 50 mL" in labware_name:
+            return FalconTube50
+        elif "eppendorf rack" in labware_name:
+            return Eppendorf
+        elif "plate" in labware_name:
+            return PlateWell
+        else:
+            self.logger.warning(
+                f"labware {labware_name} is container, but type is not found!"
+            )
+            return None
 
     def _find_tips_info(self, pipette_name: str):
 

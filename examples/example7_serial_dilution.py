@@ -1,12 +1,12 @@
-from src.utils.load_save_functions import load_settings, save_settings
-from src.opentrons.http_api import HttpAPI
-from src.opentrons.config import Config
-from src.opentrons.formulater import Formulater
+from opentrons_api.load_save_functions import load_settings, save_settings
+from opentrons_api.http_api import HttpAPI
+from opentrons_api.config import Config
+from opentrons_api.formulater import Formulater
 
 # import settings and set output folder
-example_name = "example7"
+experiment_name = "example7"
 settings = load_settings(file_path="config/settings.json")
-settings["OUTPUT_FOLDER"] = f"examples/{example_name}"
+settings["OUTPUT_FOLDER"] = f"data/{experiment_name}"
 
 # initialise platform
 api = HttpAPI(settings=settings)
@@ -37,4 +37,4 @@ formulator.serial_dilution(
 
 # save metadata
 config.save_layout_final()
-save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")
+save_settings(settings, file_path=f"data/{experiment_name}/meta_data/settings.json")

@@ -1,13 +1,13 @@
 import pandas as pd
-from src.utils.load_save_functions import load_settings, save_settings
-from src.opentrons.http_api import HttpAPI
-from src.opentrons.config import Config
-from src.opentrons.formulater import Formulater
+from opentrons_api.load_save_functions import load_settings, save_settings
+from opentrons_api.http_api import HttpAPI
+from opentrons_api.config import Config
+from opentrons_api.formulater import Formulater
 
 # import settings, set output folder and import formulation info
-example_name = "example8"
+experiment_name = "example8"
 settings = load_settings(file_path="config/settings.json")
-settings["OUTPUT_FOLDER"] = f"examples/{example_name}"
+settings["OUTPUT_FOLDER"] = f"data/{experiment_name}"
 stock_info = pd.read_csv("config/stock_info_example.csv")
 formulation_info = pd.read_csv("config/formulation_info_example.csv")
 
@@ -37,4 +37,4 @@ formulator.formulate_from_csv(
 
 # save metadata
 config.save_layout_final()
-save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")
+save_settings(settings, file_path=f"data/{experiment_name}/meta_data/settings.json")

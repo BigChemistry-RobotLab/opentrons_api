@@ -9,7 +9,7 @@ import numpy as np
 import os
 
 ## Custom code
-from src.utils.logger import Logger
+from opentrons_api.logger import Logger
 
 
 class Container:

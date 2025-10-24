@@ -6,8 +6,8 @@ import json
 import os
 
 ## Custom code
-from src.utils.load_save_functions import load_settings
-from src.utils.logger import Logger
+from opentrons_api.load_save_functions import load_settings
+from opentrons_api.logger import Logger
 
 
 class HttpAPI:
@@ -412,7 +412,9 @@ class HttpAPI:
 
     def initialise(self):
         self._initialize_logger()
-        self.upload_protocol(protocol=r"src\opentrons\protocol_placeholder.py")
+        current_dir = os.path.dirname(__file__)
+        protocol_path = os.path.join(current_dir, "protocol_placeholder.py")
+        self.upload_protocol(protocol=protocol_path)
         self.create_run()
         self.add_all_labware_definitions()
 

@@ -7,7 +7,7 @@
 from typing import List, Dict
 
 # Custom packages
-from src.opentrons.containers import Container
+from opentrons_api.containers import Container
 
 
 def get_well_ids_compounds(

@@ -1,11 +1,11 @@
-from src.utils.load_save_functions import load_settings, save_settings
-from src.opentrons.http_api import HttpAPI
-from src.opentrons.config import Config
+from opentrons_api.load_save_functions import load_settings, save_settings
+from opentrons_api.http_api import HttpAPI
+from opentrons_api.config import Config
 
 # import settings and set output folder
-example_name = "example1"
+experiment_name = "example1"
 settings = load_settings(file_path="config/settings.json")
-settings['OUTPUT_FOLDER'] = f"examples/{example_name}"
+settings['OUTPUT_FOLDER'] = f"data/{experiment_name}"
 
 # initialise platform
 api = HttpAPI(settings=settings)
@@ -25,5 +25,5 @@ right_pipette.pick_up_tip()
 right_pipette.drop_tip()
 
 # save meta data
-config.save_containers()
-save_settings(settings, file_path=f"examples/{example_name}/meta_data/settings.json")
+config.save_layout_final()
+save_settings(settings, file_path=f"data/{experiment_name}/meta_data/settings.json")

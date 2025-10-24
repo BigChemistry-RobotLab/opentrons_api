@@ -3,10 +3,10 @@
 ## Packages
 
 ## Custom code
-from src.utils.logger import Logger
-from src.utils.load_save_functions import load_settings
-from src.opentrons.containers import *
-from src.opentrons.http_api import HttpAPI
+from opentrons_api.logger import Logger
+from opentrons_api.load_save_functions import load_settings
+from opentrons_api.containers import *
+from opentrons_api.http_api import HttpAPI
 
 class Pipette:
     def __init__(

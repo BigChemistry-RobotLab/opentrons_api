@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentrons_api"
+version = "0.1.0"
+description = "Opentrons API package for big chemistry consortium"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Pim Dankloff", email = "pim.dankloff@ru.nl"}]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.25",
+    "requests>=2.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

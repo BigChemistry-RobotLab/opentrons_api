@@ -2,10 +2,10 @@
 import pandas as pd
 
 # custom package
-from src.opentrons.pipette import Pipette
-from src.opentrons.containers import Container
-from src.utils.logger import Logger
-from src.utils.search_containers import (
+from opentrons_api.pipette import Pipette
+from opentrons_api.containers import Container
+from opentrons_api.logger import Logger
+from opentrons_api.search_containers import (
     get_plate_ids,
     get_well_id_compound_concentration,
     get_well_ids_compounds
