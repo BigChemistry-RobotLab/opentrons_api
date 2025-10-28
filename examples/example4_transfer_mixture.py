@@ -1,23 +1,17 @@
 from opentrons_api.load_save_functions import load_settings, save_settings
-from opentrons_api.http_api import HttpAPI
 from opentrons_api.config import Config
 from opentrons_api.search_containers import get_well_ids_compounds
 
-# import settings and set output folder
-experiment_name = "example4"
+# import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings['OUTPUT_FOLDER'] = f"data/{experiment_name}"
+settings['EXP_TAG'] = "example4"
 
 # initialise platform
-api = HttpAPI(settings=settings)
-api.initialise()
-config = Config(settings=settings, http_api=api)
-labware = config.load_labware()
-containers = config.load_containers()
-left_pipette, right_pipette = config.load_pipettes()
+config = Config(settings=settings)
+left_pipette, right_pipette, containers = config.load_all()
 
 # home robot
-api.home()
+config.home()
 
 # set compounds to transfer
 compounds = ["SDS", "CTAB", "C12E3"]
@@ -31,4 +25,4 @@ for compound in compounds:
 
 # save meta data
 config.save_layout_final()
-save_settings(settings, file_path=f"data/{experiment_name}/meta_data/settings.json")
+save_settings(settings)

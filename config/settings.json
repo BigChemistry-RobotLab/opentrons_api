@@ -15,5 +15,6 @@
     },
     "CONFIG_FILEPATH": "config/layout_example.csv",
     "OUTPUT_FOLDER": "data",
+    "EXP_TAG": "example",
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware"
 }

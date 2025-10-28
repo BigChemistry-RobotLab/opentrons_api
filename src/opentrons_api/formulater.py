@@ -26,7 +26,7 @@ class Formulater:
         self.settings = settings
         self.logger = Logger(
             name="protocol",
-            file_path=f'{settings["OUTPUT_FOLDER"]}/meta_data',
+            file_path=f'{settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/meta_data',
         )
 
     def fill_plate(

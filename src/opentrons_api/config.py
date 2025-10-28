@@ -38,20 +38,19 @@ class Config:
         containers (dict): Loaded container objects keyed by well ID.
         logger (Logger): Logger instance for protocol events.
     """
-    def __init__(self, settings: dict, http_api: HttpAPI):
+    def __init__(self, settings: dict):
         """
         Initialize the configuration with settings and an HttpAPI instance.
 
         Args:
             settings (dict): Dictionary containing configuration parameters.
-            http_api (HttpAPI): Instance to interact with the robot.
         
         Actions:
             - Reads layout CSV file into `self.LAYOUT`.
             - Initializes logger.
             - Saves initial layout CSV in output folder.
         """
-        self.http_api = http_api
+        self.http_api = HttpAPI(settings=settings)
         self.settings = settings
         self.CUSTOM_LABWARE_FOLDER = self.settings["CUSTOM_LABWARE_FOLDER"]
         self.ROBOT_TYPE = self.settings["ROBOT_TYPE"]
@@ -65,10 +64,19 @@ class Config:
         self.containers = None
         self.logger = Logger(
             name="protocol",
-            file_path=f'{self.settings["OUTPUT_FOLDER"]}/meta_data',
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data",
         )
         # save config file in output folder
-        self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/meta_data/layout_initial.csv", index=False)
+        self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/layout_initial.csv", index=False)
+    
+    def load_all(self):
+        labware = self.load_labware()
+        containers = self.load_containers()
+        left_pipette, right_pipette = self.load_pipettes()
+        return left_pipette, right_pipette, containers
+
+    def home(self):
+        self.http_api.home()
 
     def load_pipettes(self):
         """
@@ -231,7 +239,7 @@ class Config:
         # build container dataframe (optional save point if needed)
         df = pd.DataFrame(data)
 
-        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/meta_data'
+        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/meta_data'
         os.makedirs(out_folder, exist_ok=True)
 
         if self.LAYOUT is None:

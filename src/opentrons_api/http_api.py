@@ -20,6 +20,26 @@ class HttpAPI:
         self.RUN_ID = None
         self.COMMANDS_URL = None
 
+        # --- Initialize logger ---
+        self.logger = Logger(
+            name="protocol",
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data",
+        )
+
+        # --- Initialize robot session ---
+        try:
+            current_dir = os.path.dirname(__file__)
+            protocol_path = os.path.join(current_dir, "protocol_placeholder.py")
+
+            self.upload_protocol(protocol=protocol_path)
+            self.create_run()
+            self.add_all_labware_definitions()
+
+            self.logger.info("HTTP API initialized successfully.")
+        except Exception as e:
+            self.logger.error(f"Initialization failed: {e}")
+            raise
+
     ####### protocol management #######
     def upload_protocol(self, protocol: str):
         """
@@ -403,20 +423,6 @@ class HttpAPI:
             params={"waitUntilComplete": True},
         )
 
-    ####### utils #######
-    def _initialize_logger(self):
-        self.logger = Logger(
-            name="protocol",
-            file_path=f'{self.settings["OUTPUT_FOLDER"]}/meta_data',
-        )
-
-    def initialise(self):
-        self._initialize_logger()
-        current_dir = os.path.dirname(__file__)
-        protocol_path = os.path.join(current_dir, "protocol_placeholder.py")
-        self.upload_protocol(protocol=protocol_path)
-        self.create_run()
-        self.add_all_labware_definitions()
 
 
 if __name__ == "__main__":

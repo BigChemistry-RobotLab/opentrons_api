@@ -50,12 +50,12 @@ class Container:
         # Create logger for container
 
         os.makedirs(
-            f"{self.settings['OUTPUT_FOLDER']}/container_data/{self.LABWARE_NAME}/{self.WELL_ID}",
+            f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/container_data/{self.LABWARE_NAME}/{self.WELL_ID}",
             exist_ok=True,
         )
         self.container_logger = Logger(
             name=self.WELL_ID,
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/container_data/{self.LABWARE_NAME}/{self.WELL_ID}",
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/container_data/{self.LABWARE_NAME}/{self.WELL_ID}",
         )
 
     def aspirate(self, volume: float, log=True):
