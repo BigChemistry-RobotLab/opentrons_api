@@ -1,0 +1,5 @@
+- [ ] Empty / partially filled plate -> added all empty wells as containers automatically  
+- [ ] More search functions
+- [ ] Check if containers have the same well ID
+- [ ] Check if labware is not on the same place
+- [ ] Better example csv file
