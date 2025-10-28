@@ -41,7 +41,7 @@ Follow these steps to set up the `opentrons_api` package locally:
    ```
 
 ## Usages
-### Necessary files to provide
+### Input
 To use this package, three things needs to be provided:  
 1. settings file (json)
 2. layout file (csv)
@@ -89,15 +89,29 @@ from opentrons_api.load_save_functions import load_settings, save_settings
 from opentrons_api.config import Config
 
 # import settings and set exp tag 
-settings = load_settings(file_path="config/settings.json")
-settings['EXP_TAG'] = "example1"
+settings = load_settings(file_path="PATH_TO_SETTINGS/settings.json")
 
 # initialise platform
 config = Config(settings=settings)
 left_pipette, right_pipette, containers = config.load_all()
-
 ```
-
-
-
-
+Important here is that you give the path to the `settings.json` file.
+### Protocol
+Many functions are available in this API, definitely have a look to all the [examples](examples). Just to give an ultra simple example here:
+```python
+# protocol
+right_pipette.pick_up_tip()
+right_pipette.aspirate(volume=100, source=containers["2A3"], touch_tip=True)
+right_pipette.dispense(volume=100, destination=containers["6A1"], touch_tip=True, blow_out=True)
+right_pipette.drop_tip()
+```
+Important here is that the source or destination (which a container instance), is provided by the dict containers, keyed by well_id. Well_ids are unique identifiers for containers, create by combining the location and the well. For example, well A1 on plate located on position 2 has a well id of '2A1'.
+### End of protocol
+The settings and final layout, in which all containers are updated with the corresponding compounds, concentrations and volumes, can be saved:
+```python
+# save meta data
+config.save_layout_final()
+save_settings(settings)
+```
+### Output
+In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can find a folder with your specified experimental tag ('EXP_TAG' in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.    
