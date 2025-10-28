@@ -3,3 +3,4 @@
 - [ ] Check if containers have the same well ID
 - [ ] Check if labware is not on the same place
 - [ ] Better example csv file
+- [ ] better formulation where the csv files are pulled from the settings.json and these files are stored in meta_data

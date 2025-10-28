@@ -7,10 +7,6 @@ from opentrons_api.formulater import Formulater
 settings = load_settings(file_path="config/settings.json")
 settings['EXP_TAG'] = "example8"
 
-# import stock and formulation information
-stock_info = pd.read_csv("config/stock_info_example.csv")
-formulation_info = pd.read_csv("config/formulation_info_example.csv")
-
 # initialise platform
 config = Config(settings=settings)
 left_pipette, right_pipette, containers = config.load_all()
@@ -20,11 +16,7 @@ formulator = Formulater(settings=settings, left_pipette=left_pipette, right_pipe
 config.home()
 
 # protocol
-formulator.formulate_from_csv(
-    stock_info=stock_info,
-    formulation_info=formulation_info,
-    # mix_repeats=2
-)
+formulator.formulate_from_csv()
 
 # save metadata
 config.save_layout_final()

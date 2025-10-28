@@ -277,10 +277,17 @@ class Formulater:
 
     def formulate_from_csv(
         self,
-        stock_info: pd.DataFrame,
-        formulation_info: pd.DataFrame,
+        stock_info: pd.DataFrame = None,
+        formulation_info: pd.DataFrame = None,
         mix_repeats: int = None,
     ):
+        if not stock_info:
+            stock_info = pd.read_csv(self.settings["STOCK_INFO_FILEPATH"])
+            stock_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/stock_info.csv")
+        if not formulation_info:
+            formulation_info = pd.read_csv(self.settings["FORMULATION_INFO_FILEPATH"])
+            formulation_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/formulation_info.csv")
+
 
         stock_ids = formulation_info.columns[1:].values
 

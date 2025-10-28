@@ -100,6 +100,7 @@ Important here is that you give the path to the `settings.json` file.
 Many functions are available in this API, definitely have a look to all the [examples](examples). Just to give an ultra simple example here:
 ```python
 # protocol
+config.home() # always home the robot first
 right_pipette.pick_up_tip()
 right_pipette.aspirate(volume=100, source=containers["2A3"], touch_tip=True)
 right_pipette.dispense(volume=100, destination=containers["6A1"], touch_tip=True, blow_out=True)
@@ -114,4 +115,7 @@ config.save_layout_final()
 save_settings(settings)
 ```
 ### Output
-In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can find a folder with your specified experimental tag ('EXP_TAG' in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.    
+In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can find a folder with your specified experimental tag ('EXP_TAG' in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.
+
+### Formulate from a csv file
+See the guide for this [here](info_formulate_from_csv.md).
