@@ -1,6 +1,3 @@
-# TODO
-# - logger error? Probably higher up
-
 ## Imports
 
 # Packages
@@ -108,3 +105,26 @@ def get_well_id_compound_concentration(
 
     # Return well ID with closest concentration
     return candidate_well_ids[idx_min]
+
+def get_well_ids_from_labware(
+    labwares: Dict,
+    name: str
+) -> List[str]:
+    """
+    Get well IDs from a specific labware by name.
+
+    Args:
+        labwares: Dictionary of labware objects
+        name: Name of the labware to search for
+    Returns:
+        List of well IDs in the specified labware
+    """
+    well_ids: List[str] = []
+    labware = labwares.get(name)
+    if labware is None:
+        raise ValueError(f"Labware '{name}' not found")
+    
+    location = labware['location']
+    for well in labware['ordering']:
+        well_ids.append(f"{location}{well}")
+    return well_ids
