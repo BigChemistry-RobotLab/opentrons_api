@@ -3,7 +3,7 @@ playbook.ipynb
 
 # ignore all entries inside examples (files and subdirectories)
 examples/*
-data/*
+output/*
 
 # keep the examples directory and any .py files in its root
 !examples/

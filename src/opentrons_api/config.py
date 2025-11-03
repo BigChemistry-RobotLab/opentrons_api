@@ -12,7 +12,7 @@ from opentrons_api.containers import *
 from opentrons_api.pipette import Pipette
 from opentrons_api.logger import Logger
 from opentrons_api.http_api import HttpAPI
-
+from opentrons_api.mock_http_api import MockHttpAPI
 
 class Config:
     """
@@ -50,8 +50,12 @@ class Config:
             - Initializes logger.
             - Saves initial layout CSV in output folder.
         """
-        self.http_api = HttpAPI(settings=settings)
         self.settings = settings
+        if self.settings["SIMULATE"]:
+            self.http_api = MockHttpAPI(settings=settings)
+        else:
+            self.http_api = HttpAPI(settings=settings)
+
         self.CUSTOM_LABWARE_FOLDER = self.settings["CUSTOM_LABWARE_FOLDER"]
         self.ROBOT_TYPE = self.settings["ROBOT_TYPE"]
         self.CONFIG_FILEPATH = self.settings["CONFIG_FILEPATH"]

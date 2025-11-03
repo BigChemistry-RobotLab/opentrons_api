@@ -14,9 +14,10 @@
         "z": 0
     },
     "CONFIG_FILEPATH": "config/layout_example.csv",
-    "OUTPUT_FOLDER": "data",
+    "OUTPUT_FOLDER": "output",
     "EXP_TAG": "example",
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
     "STOCK_INFO_FILEPATH": "config/stock_info_example.csv",
-    "FORMULATION_INFO_FILEPATH": "config/formulation_info_example.csv"
+    "FORMULATION_INFO_FILEPATH": "config/formulation_info_example.csv",
+    "SIMULATE": true
 }
