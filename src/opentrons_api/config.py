@@ -74,6 +74,8 @@ class Config:
         self.LEFT_PIPETTE_NAME = self.settings["LEFT_PIPETTE_NAME"]
         self.right_pipette_id = None
         self.left_pipette_id = None
+        self.LEFT_PIPETTE = None
+        self.RIGHT_PIPETTE = None
         self.labware = None
         self.containers = None
         
@@ -124,6 +126,11 @@ class Config:
                 pipette_id=self.left_pipette_id,
                 tips_info=self._find_tips_info(pipette_name = self.LEFT_PIPETTE_NAME),
             )
+            
+            # Store pipettes as attributes
+            self.LEFT_PIPETTE = left_pipette
+            self.RIGHT_PIPETTE = right_pipette
+            
             self.logger.info("Pipettes loaded successfully.")
             return left_pipette, right_pipette
         except Exception as e:
@@ -348,15 +355,11 @@ class Config:
         updated.to_csv(f'{out_folder}/{layout_filename}.csv', index=False)
         self.logger.info("Saved final layout to a csv file.")
 
-    def log_protocol_summary(self, left_pipette=None, right_pipette=None):
+    def log_protocol_summary(self):
         """
         Log a summary of the protocol including duration and tip usage.
-        
-        Args:
-            left_pipette (Pipette): Left pipette instance (optional)
-            right_pipette (Pipette): Right pipette instance (optional)
+        Uses the stored LEFT_PIPETTE and RIGHT_PIPETTE attributes.
         """
-        import time
         protocol_duration = time.time() - self.protocol_start_time
         
         # Format duration
@@ -375,11 +378,11 @@ class Config:
         left_tips = 0
         right_tips = 0
         
-        if left_pipette is not None:
-            left_tips = left_pipette.well_index
+        if self.LEFT_PIPETTE is not None:
+            left_tips = self.LEFT_PIPETTE.well_index
             
-        if right_pipette is not None:
-            right_tips = right_pipette.well_index
+        if self.RIGHT_PIPETTE is not None:
+            right_tips = self.RIGHT_PIPETTE.well_index
         
         total_tips = left_tips + right_tips
         
@@ -389,10 +392,10 @@ class Config:
         self.logger.info("=" * 60)
         self.logger.info(f"Protocol duration: {duration_str}")
         self.logger.info(f"Total tips used: {total_tips}")
-        if left_pipette is not None:
-            self.logger.info(f"  - Left pipette ({left_pipette.PIPETTE_NAME}): {left_tips} tips")
-        if right_pipette is not None:
-            self.logger.info(f"  - Right pipette ({right_pipette.PIPETTE_NAME}): {right_tips} tips")
+        if self.LEFT_PIPETTE is not None:
+            self.logger.info(f"  - Left pipette ({self.LEFT_PIPETTE.PIPETTE_NAME}): {left_tips} tips")
+        if self.RIGHT_PIPETTE is not None:
+            self.logger.info(f"  - Right pipette ({self.RIGHT_PIPETTE.PIPETTE_NAME}): {right_tips} tips")
         self.logger.info("=" * 60)
 
     def _load_config_file(self):

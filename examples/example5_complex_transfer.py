@@ -22,3 +22,6 @@ formulator.complex_transfer(volume=1000, source=containers["2A3"], destination=c
 # save meta data
 config.save_layout_final()
 save_settings(settings)
+
+# Log the protocol summary at the end
+config.log_protocol_summary()

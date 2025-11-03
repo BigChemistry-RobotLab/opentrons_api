@@ -20,3 +20,6 @@ formulator.fill_plate(well_volume=100, well_id_stock="2A3", plate_location=6, ro
 # save metadata
 config.save_layout_final()
 save_settings(settings)
+
+# Log the protocol summary at the end
+config.log_protocol_summary()
