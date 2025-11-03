@@ -2,6 +2,7 @@
 
 # Packages
 from typing import List, Dict
+import pandas as pd
 
 # Custom packages
 from opentrons_api.containers import Container
@@ -128,3 +129,50 @@ def get_well_ids_from_labware(
     for well in labware['ordering']:
         well_ids.append(f"{location}{well}")
     return well_ids
+
+def stockid2wellid(containers: Dict[str, Container], stock_id: str, stock_info: pd.DataFrame) -> str:
+    """
+    Map stock IDs to well IDs in the specified labware.
+
+    Args:
+        stock_id: Stock ID
+    """
+    compound, concentration = stock_info.loc[
+        stock_info["ID"] == stock_id, ["compound", "concentration"]
+    ].iloc[0]
+    stock_well_id = get_well_id_compound_concentration(
+        containers=containers,
+        compound=compound,
+        target_conc=float(concentration),
+    )
+    return stock_well_id
+
+def volume_by_well_id(containers: Dict[str, Container], well_id: str) -> float:
+    """
+    Get volume in container via well ID.
+    Args:
+        well_id: Well ID
+
+    Returns:
+        Volume in container (float)
+    """
+    container = containers.get(well_id)
+    if container:
+        return container.volume_mL * 1000  # Convert to µL
+    return 0.0
+
+def compound_concentration_by_well_id(containers: Dict[str, Container], well_id: str, compound: str) -> float:
+    """
+    Get concentration of a compound in a container via well ID.
+    Args:
+        well_id: Well ID
+        compound: Compound name to get concentration for
+    Returns:
+        Concentration of compound in container (float), or 0.0 if not found
+    """
+    container = containers.get(well_id)
+    if container:
+        conc = container.content.get(compound)
+        if conc is not None:
+            return float(conc)
+    return 0.0

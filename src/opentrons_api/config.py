@@ -260,7 +260,7 @@ class Config:
             self.logger.error(f"Error loading containers: {e}")
             return None
 
-    def save_layout_final(self, layout_filename: str = 'layout_final'):
+    def save_layout_final(self, filepath: str = None):
         """
         Save the final layout CSV including updated container volumes and compounds.
 
@@ -352,7 +352,9 @@ class Config:
                         updated.at[idx, f'concentration {i}'] = np.nan
 
         # Save updated layout CSV
-        updated.to_csv(f'{out_folder}/{layout_filename}.csv', index=False)
+        if filepath is None:
+            filepath = f'{out_folder}/layout_final.csv'
+        updated.to_csv(filepath, index=False)
         self.logger.info("Saved final layout to a csv file.")
 
     def log_protocol_summary(self):

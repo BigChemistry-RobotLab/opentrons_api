@@ -1,6 +1,6 @@
 from opentrons_api.load_save_functions import load_settings, save_settings
 from opentrons_api.config import Config
-from opentrons_api.search_containers import get_well_ids_compounds
+from opentrons_api.utils import get_well_ids_compounds
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")

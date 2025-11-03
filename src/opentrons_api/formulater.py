@@ -5,7 +5,7 @@ import pandas as pd
 from opentrons_api.pipette import Pipette
 from opentrons_api.containers import Container
 from opentrons_api.logger import Logger
-from opentrons_api.search_containers import (
+from opentrons_api.utils import (
     get_plate_ids,
     get_well_id_compound_concentration,
     get_well_ids_compounds
