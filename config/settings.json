@@ -13,11 +13,12 @@
         "y": 0,
         "z": 0
     },
-    "CONFIG_FILEPATH": "config/layout_example.csv",
+    "CONFIG_FILEPATH": "config/layouts/layout_example.csv",
     "OUTPUT_FOLDER": "output",
     "EXP_TAG": "example",
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
-    "STOCK_INFO_FILEPATH": "config/stock_info_example.csv",
-    "FORMULATION_INFO_FILEPATH": "config/formulation_info_example.csv",
-    "SIMULATE": true
+    "STOCK_INFO_FILEPATH": "config/formulation_csv/stock_info_example.csv",
+    "FORMULATION_INFO_FILEPATH": "config/formulation_csv/formulation_info_example.csv",
+    "SIMULATE": true,
+    "FORMULATION_PLATE_LOCATION": 6
 }

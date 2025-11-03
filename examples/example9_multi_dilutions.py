@@ -15,7 +15,7 @@ settings = load_settings(file_path="config/settings.json")
 settings['EXP_TAG'] = "example9"
 
 # import dilution rounds
-dilution_info_dir = "config/multi_dilution_rounds"
+dilution_info_dir = "config/formulation_csv_multi"
 n_rounds = len([name for name in os.listdir(dilution_info_dir)
                 if os.path.isdir(os.path.join(dilution_info_dir, name))])
 

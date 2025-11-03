@@ -2,12 +2,8 @@
 playbook.ipynb
 
 # ignore all entries inside examples (files and subdirectories)
-examples/*
+examples/test.py
 output/*
-
-# keep the examples directory and any .py files in its root
-!examples/
-!examples/*.py
 
 # Byte-compiled / cache
 __pycache__/

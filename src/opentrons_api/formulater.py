@@ -110,7 +110,8 @@ class Formulater:
         else:
             pipette = large_pipette
             mix_volume = large_pipette.MAX_VOLUME
-        pipette.pick_up_tip()
+        if not pipette.has_tip:
+            pipette.pick_up_tip()
         pipette.mixing(container=container, volume_mix=mix_volume, repeat=mix_repeats)
         if drop_tip:
             pipette.drop_tip()
