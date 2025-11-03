@@ -57,7 +57,7 @@ class Config:
         # Initialize logger first, before loading config
         self.logger = Logger(
             name="protocol",
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data",
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}",
         )
         
         if self.settings["SIMULATE"]:
@@ -78,7 +78,7 @@ class Config:
         
         # save config file in output folder (only if layout loaded successfully)
         if self.LAYOUT is not None:
-            self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/layout_initial.csv", index=False)
+            self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/layout_initial.csv", index=False)
     
     def load_all(self):
         labware = self.load_labware()
@@ -278,7 +278,7 @@ class Config:
         # build container dataframe (optional save point if needed)
         df = pd.DataFrame(data)
 
-        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/meta_data'
+        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/{self.settings["META_DATA_FOLDER"]}'
         os.makedirs(out_folder, exist_ok=True)
 
         if self.LAYOUT is None:

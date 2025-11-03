@@ -16,6 +16,8 @@
     "CONFIG_FILEPATH": "config/layouts/layout_example.csv",
     "OUTPUT_FOLDER": "output",
     "EXP_TAG": "example",
+    "META_DATA_FOLDER": "meta_data",
+    "CONTAINER_DATA_FOLDER": "container_data",
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
     "STOCK_INFO_FILEPATH": "config/formulation_csv/stock_info_example.csv",
     "FORMULATION_INFO_FILEPATH": "config/formulation_csv/formulation_info_example.csv",

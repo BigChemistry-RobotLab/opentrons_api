@@ -26,7 +26,7 @@ class Formulater:
         self.settings = settings
         self.logger = Logger(
             name="protocol",
-            file_path=f'{settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/meta_data',
+            file_path=f'{settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/{self.settings["META_DATA_FOLDER"]}',
         )
 
     def fill_plate(
@@ -284,10 +284,10 @@ class Formulater:
     ):
         if stock_info is None:
             stock_info = pd.read_csv(self.settings["STOCK_INFO_FILEPATH"])
-            stock_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/stock_info.csv")
+            stock_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/stock_info.csv")
         if formulation_info is None:
             formulation_info = pd.read_csv(self.settings["FORMULATION_INFO_FILEPATH"])
-            formulation_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data/formulation_info.csv")
+            formulation_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/formulation_info.csv")
 
 
         stock_ids = formulation_info.columns[1:].values

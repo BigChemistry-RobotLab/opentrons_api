@@ -33,7 +33,7 @@ class MockHttpAPI:
         # --- Initialize logger ---
         self.logger = Logger(
             name="protocol",
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/meta_data",
+            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}",
         )
 
         # --- Mock initialization ---
