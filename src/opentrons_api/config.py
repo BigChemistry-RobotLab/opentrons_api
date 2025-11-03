@@ -8,6 +8,7 @@ import pandas as pd
 import numpy as np
 import os
 import json
+import time
 
 ## Custom code
 from opentrons_api.containers import *
@@ -75,6 +76,9 @@ class Config:
         self.left_pipette_id = None
         self.labware = None
         self.containers = None
+        
+        # Protocol tracking
+        self.protocol_start_time = time.time()
         
         # save config file in output folder (only if layout loaded successfully)
         if self.LAYOUT is not None:
@@ -343,6 +347,53 @@ class Config:
         # Save updated layout CSV
         updated.to_csv(f'{out_folder}/{layout_filename}.csv', index=False)
         self.logger.info("Saved final layout to a csv file.")
+
+    def log_protocol_summary(self, left_pipette=None, right_pipette=None):
+        """
+        Log a summary of the protocol including duration and tip usage.
+        
+        Args:
+            left_pipette (Pipette): Left pipette instance (optional)
+            right_pipette (Pipette): Right pipette instance (optional)
+        """
+        import time
+        protocol_duration = time.time() - self.protocol_start_time
+        
+        # Format duration
+        hours = int(protocol_duration // 3600)
+        minutes = int((protocol_duration % 3600) // 60)
+        seconds = int(protocol_duration % 60)
+        
+        if hours > 0:
+            duration_str = f"{hours}h {minutes}m {seconds}s"
+        elif minutes > 0:
+            duration_str = f"{minutes}m {seconds}s"
+        else:
+            duration_str = f"{seconds}s"
+        
+        # Count tips used
+        left_tips = 0
+        right_tips = 0
+        
+        if left_pipette is not None:
+            left_tips = left_pipette.well_index
+            
+        if right_pipette is not None:
+            right_tips = right_pipette.well_index
+        
+        total_tips = left_tips + right_tips
+        
+        # Log summary
+        self.logger.info("=" * 60)
+        self.logger.info("PROTOCOL SUMMARY")
+        self.logger.info("=" * 60)
+        self.logger.info(f"Protocol duration: {duration_str}")
+        self.logger.info(f"Total tips used: {total_tips}")
+        if left_pipette is not None:
+            self.logger.info(f"  - Left pipette ({left_pipette.PIPETTE_NAME}): {left_tips} tips")
+        if right_pipette is not None:
+            self.logger.info(f"  - Right pipette ({right_pipette.PIPETTE_NAME}): {right_tips} tips")
+        self.logger.info("=" * 60)
 
     def _load_config_file(self):
         try:

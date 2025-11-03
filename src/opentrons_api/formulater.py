@@ -290,7 +290,7 @@ class Formulater:
             formulation_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/formulation_info.csv")
 
 
-        stock_ids = formulation_info.columns[1:].values
+        stock_ids = [col for col in formulation_info.columns if 'id' not in col.lower()]
 
         for stock_id in stock_ids:
             if stock_id == "water":
@@ -307,9 +307,6 @@ class Formulater:
                     compound=compound,
                     target_conc=float(concentration),
                 )
-                print(self.containers["6A1"])
-
-
 
             self.logger.info(
                 f"Solution transfer details:\n"
