@@ -1,6 +1,7 @@
 #TODO
 # - solvent is assumed to be same for all containers
 # - different diameter well plate?
+# - dead volume handling for different containers can be improved
 
 # Imports
 
@@ -272,6 +273,7 @@ class Eppendorf(Container):
                 + HEIGHT_CONE_MM
                 - GENERAL_OFFSET
             )
+        self.height_mm = max(self.height_mm, 0)
         return self.height_mm
 
 class FalconTube15(Container):
