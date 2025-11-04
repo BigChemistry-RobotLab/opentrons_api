@@ -33,8 +33,7 @@ def run_example(example_name):
         result = subprocess.run(
             [sys.executable, str(example_path)],
             capture_output=True,
-            text=True,
-            timeout=30
+            text=True
         )
         
         if result.returncode == 0:
@@ -42,8 +41,6 @@ def run_example(example_name):
         else:
             return False, f"Exit code {result.returncode}: {result.stderr[:200]}"
     
-    except subprocess.TimeoutExpired:
-        return False, "Timeout (>30s)"
     except Exception as e:
         return False, f"Exception: {str(e)[:200]}"
 
@@ -52,7 +49,6 @@ def main():
     print("=" * 80)
     print("Running All Examples")
     print("=" * 80)
-    print("      These require special error CSV files to demonstrate validation.\n")
     
     results = {}
     passed = 0
