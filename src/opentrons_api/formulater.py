@@ -322,6 +322,7 @@ class Formulater:
                     volume=stock2target_volume,
                     source=self.containers[stock_well_id],
                     destination=self.containers[target_well_id],
+                    touch_tip=False,
                     drop_tip=False,
                 )
             self.drop_tips_pipettes()

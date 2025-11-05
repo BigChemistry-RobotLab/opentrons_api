@@ -24,7 +24,7 @@ class Container:
         inner_diameter_mm: float = None,
 
     ):
-
+        self.settings = settings
 
         # Constant attributes
         self.WELL = well
@@ -45,7 +45,6 @@ class Container:
         # Variable attributes
         self.volume_mL = self.INITIAL_VOLUME_ML
         self.height_mm = self.INITIAL_HEIGHT_MM
-        self.settings = settings
         self.content = content
 
         # Create logger for container
@@ -382,5 +381,6 @@ class PlateWell(Container):
         self.CONTAINER_TYPE = "Plate well"
 
     def update_liquid_height(self, volume_mL):
-        self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
+        # self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
+        self.height_mm = self.settings["WELL_DEPTH_MM"] # static height for well plate  
         return self.height_mm

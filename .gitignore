@@ -1,5 +1,6 @@
 *.pyc
 playbook.ipynb
+config/settings.json
 
 # ignore all entries inside examples (files and subdirectories)
 examples/test.py

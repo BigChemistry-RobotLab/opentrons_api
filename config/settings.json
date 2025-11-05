@@ -9,10 +9,11 @@
         "z": 0
     },
     "RIGHT_PIPETTE_OFFSET": {
-        "x": 0,
-        "y": 0,
+        "x": 0.3,
+        "y": 0.5,
         "z": 0
     },
+    "WELL_DEPTH_MM": 0.8,
     "CONFIG_FILEPATH": "config/layouts/layout_example.csv",
     "OUTPUT_FOLDER": "output",
     "EXP_TAG": "example",
