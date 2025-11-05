@@ -334,7 +334,7 @@ class Formulater:
                     source=self.containers[stock_well_id],
                     destination=self.containers[target_well_id],
                     touch_tip_aspirate=True,
-                    touch_tip_dispense=False,
+                    touch_tip_dispense=True,
                     dispense_at_top=True,
                     blow_out=True,
                 )
