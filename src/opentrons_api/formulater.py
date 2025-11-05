@@ -121,7 +121,9 @@ class Formulater:
         volume: float,
         source: Container,
         destination: Container,
-        touch_tip: bool = True,
+        touch_tip_aspirate: bool = True,
+        touch_tip_dispense: bool = True,
+        dispense_at_top: bool = True,
         blow_out: bool = True,
         mix_repeat: int = None,
         drop_tip: bool = True,
@@ -178,12 +180,21 @@ class Formulater:
 
         # Perform transfers with equal volumes
         for _ in range(n_transfers):
-            pipette.transfer(
+            pipette.aspirate(
                 volume=volume_per_transfer,
                 source=source,
+                touch_tip=touch_tip_aspirate,
+            )
+            if dispense_at_top:
+                depth_offset = destination.DEPTH - destination.height_mm
+            else:
+                depth_offset = 0
+            pipette.dispense(
+                volume=volume_per_transfer,
                 destination=destination,
+                touch_tip=touch_tip_dispense,
                 blow_out=blow_out,
-                touch_tip=touch_tip,
+                depth_offset=depth_offset,
             )
 
         # Optional mixing step
@@ -322,8 +333,10 @@ class Formulater:
                     volume=stock2target_volume,
                     source=self.containers[stock_well_id],
                     destination=self.containers[target_well_id],
-                    touch_tip=False,
-                    drop_tip=False,
+                    touch_tip_aspirate=True,
+                    touch_tip_dispense=False,
+                    dispense_at_top=True,
+                    blow_out=True,
                 )
             self.drop_tips_pipettes()
 
