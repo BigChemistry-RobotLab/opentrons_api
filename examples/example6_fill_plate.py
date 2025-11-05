@@ -15,7 +15,7 @@ formulator = Formulater(settings=settings, left_pipette=left_pipette, right_pipe
 config.home()
 
 # protocol
-formulator.fill_plate(well_volume=100, well_id_stock="2A3", plate_location=6, rows=1, cols=2)
+formulator.fill_plate(well_volume=100, well_id_stock="8A3", plate_location=5, rows=2, cols=2)
 
 # save metadata
 config.save_layout_final()

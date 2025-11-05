@@ -75,7 +75,7 @@ class Formulater:
                 volume=well_volume,
                 source=self.containers[well_id_stock],
                 destination=self.containers[well_id],
-                touch_tip=touch_tip,
+                touch_tip_dispense=touch_tip,
                 blow_out=blow_out,
                 mix_repeat=mix_repeat,
                 drop_tip=drop_tip,

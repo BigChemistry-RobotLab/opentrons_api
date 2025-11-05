@@ -6,13 +6,14 @@ This is the stock solutions from which the samples will be formulated from. You 
 ### 2. Formulation info
 This is the formulation information how much of each stock should go to a particular container, identified by the well id. You can find an example [here](config/formulation_info_example.csv). Important is that the stock ids match. FYI motivation for stock ID is that you can have multiple containers containing the same compound but different concentration. We need to define which container we should take.
 ### 3. Settings
-In the `settings.json` add the filepaths of the stock and formulation information:
+You could add these csv filepaths in `settings.json`:
 ```json
 {
     "STOCK_INFO_FILEPATH": "config/stock_info_example.csv",
     "FORMULATION_INFO_FILEPATH": "config/formulation_info_example.csv"
 }
 ```
+Alternatively, you could load in the csv files with pandas and pass it as arguments.
 ## Initialise platform
 We need to import a formulator additionally now:
 ```python
@@ -35,9 +36,7 @@ To formulate now, is extremely simple:
 ```python
 # protocol
 formulator.formulate_from_csv(
-    stock_info=stock_info,
-    formulation_info=formulation_info,
-    mix_repeats=2
+    mix_repeats=2 # optional
 )
 ```
 The arg mix_repeats defines how many we mix after formulation.

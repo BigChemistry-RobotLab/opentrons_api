@@ -22,6 +22,5 @@
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
     "STOCK_INFO_FILEPATH": "config/formulation_csv/stock_info_example.csv",
     "FORMULATION_INFO_FILEPATH": "config/formulation_csv/formulation_info_example.csv",
-    "SIMULATE": false,
-    "FORMULATION_PLATE_LOCATION": 6
+    "SIMULATE": false
 }

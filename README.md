@@ -47,7 +47,7 @@ To use this package, three things needs to be provided:
 2. layout file (csv)
 3. folder with all custom labware definitions (json)  
 #### Settings.json
-In this settings file we define general settings of the robotic platform as well as the certain paths for the import and export of data:
+In this settings file (example can be found [here](config/settings_example.json)) we define general settings of the robotic platform as well as the certain paths for the import and export of data:
 ```json
 {
     "ROBOT_IP": "169.254.xxx.xx",
@@ -67,6 +67,7 @@ In this settings file we define general settings of the robotic platform as well
     "CONFIG_FILEPATH": "config/layout_example.csv",
     "OUTPUT_FOLDER": "data",
     "EXP_TAG": "example",
+    "SIMULATE": false,
     "CUSTOM_LABWARE_FOLDER": "config/custom_labware"
 }
 ```
@@ -74,14 +75,21 @@ In this settings file we define general settings of the robotic platform as well
 You can check a complete example layout file [here](config/layout_example.csv). Few important remarks:  
 - The labware file name needs to match with either a standard labware file or the custom labware file.
 - labware name should contain 'plate', 'tube rack 50 mL', 'tube rack 15 mL', 'eppendorf rack', 'glass vial rack' or 'tips'.
-- Multiple tip racks can be given. This should be number as 'tips P20, 1' and 'tips P20, 2'.
-- Function is either tips or container (can be extended to each module).
+- Multiple tip racks can be given. The labware name should be then 'tips P20, 1' and 'tips P20, 2'.
+- Function is either tips or container (can be extended for other modules, i.e. lightholder).
 - Initial volume is important as this determines the initial height to aspirate from.
-- Mixtures are possible in containers. Compound 1 corresponds to concentration 1 and etc. You can say the well is empty and if it only contains water you can say the concentration is pure.
-
+- Mixtures are possible in containers. Compound 1 corresponds to concentration 1 and etc. If container only contains water compound1 = 'water' and concentration = 'pure' (see example).
+    
 #### Folder with custom labware definitions
 This folder must contain all custom labware definitions (json files, can be created [here](https://labware.opentrons.com/#/create)). The path to this folder is defined in the `settings.json` file.
 
+### Simulate protocol
+It is a good idea to simulate your protocol first to check for any obvious errors. This is easy to do, you just have to set the simulate variable to true in `settings.json`:
+```json
+{
+    "SIMULATE": true
+}
+```
 ### Initialise the platform
 Now things are relatively straight forward :) To initialise the robotic platform, you can run:
 ```python
@@ -119,3 +127,6 @@ In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can fi
 
 ### Formulate from a csv file
 See the guide for this [here](info_formulate_from_csv.md).
+
+## For devs
+You can implement extra functionalities yourself, and we can merge it later. During development, run [`run_all_examples.py`](run_all_examples.py) - first in simulation, last step on opentrons itself - as unit tests.
