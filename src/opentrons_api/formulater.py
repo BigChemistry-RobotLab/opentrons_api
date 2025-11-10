@@ -337,6 +337,7 @@ class Formulater:
                     touch_tip_dispense=True,
                     dispense_at_top=True,
                     blow_out=True,
+                    drop_tip=False,
                 )
             self.drop_tips_pipettes()
 
