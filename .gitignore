@@ -1,6 +1,7 @@
 *.pyc
 playbook.ipynb
 config/settings.json
+config/layouts/layout.csv
 
 # ignore all entries inside examples (files and subdirectories)
 examples/test.py
