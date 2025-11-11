@@ -126,7 +126,7 @@ save_settings(settings)
 In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can find a folder with your specified experimental tag ('EXP_TAG' in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.
 
 ### Formulate from a csv file
-See the guide for this [here](info_formulate_from_csv.md).
+See the guide for this [here](docs/info_formulate_from_csv.md).
 
 ## For devs
-You can implement extra functionalities yourself, and we can merge it later. During development, run [`run_all_examples.py`](run_all_examples.py) - first in simulation, last step on opentrons itself - as unit tests.
+You can implement extra functionalities yourself, and we can merge it later. During development, run [`run_all_examples.py`](scripts/run_all_examples.py) - first in simulation, last step on opentrons itself - as unit tests.
