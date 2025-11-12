@@ -24,7 +24,8 @@ class Container:
         inner_diameter_mm: float = None,
 
     ):
-        self.settings = settings
+        self.file_settings = settings["file_settings"]
+        self.robot_settings = settings["robot_settings"]
 
         # Constant attributes
         self.WELL = well
@@ -50,12 +51,12 @@ class Container:
         # Create logger for container
 
         os.makedirs(
-            f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['CONTAINER_DATA_FOLDER']}/{self.LABWARE_NAME}/{self.WELL_ID}",
+            f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['container_data_folder']}/{self.LABWARE_NAME}/{self.WELL_ID}",
             exist_ok=True,
         )
         self.container_logger = Logger(
             name=self.WELL_ID,
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['CONTAINER_DATA_FOLDER']}/{self.LABWARE_NAME}/{self.WELL_ID}",
+            file_path=f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['container_data_folder']}/{self.LABWARE_NAME}/{self.WELL_ID}",
         )
 
     def aspirate(self, volume: float, log=True):
@@ -379,8 +380,8 @@ class PlateWell(Container):
             inner_diameter_mm=6.96,
         )
         self.CONTAINER_TYPE = "Plate well"
-
+        
     def update_liquid_height(self, volume_mL):
         # self.height_mm = 1e3 * (volume_mL) / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
-        self.height_mm = self.settings["WELL_DEPTH_MM"] # static height for well plate  
+        self.height_mm = self.robot_settings["well_depth_mm"] # static height for well plate  
         return self.height_mm

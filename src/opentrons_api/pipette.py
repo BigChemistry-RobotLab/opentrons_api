@@ -4,7 +4,6 @@
 
 ## Custom code
 from opentrons_api.logger import Logger
-from opentrons_api.load_save_functions import load_settings
 from opentrons_api.containers import *
 from opentrons_api.http_api import HttpAPI
 
@@ -19,7 +18,8 @@ class Pipette:
         tips_info: dict,
     ):
         # general
-        self.settings = settings
+        self.file_settings = settings["file_settings"]
+        self.robot_settings = settings["robot_settings"]
         self.http_api = http_api
 
         # static attributes
@@ -27,7 +27,7 @@ class Pipette:
         self.PIPETTE_NAME = pipette_name
         self.PIPETTE_ID = pipette_id
         self.TIPS_INFO = tips_info
-        self.OFFSET = self.settings[f"{self.MOUNT.upper()}_PIPETTE_OFFSET"]
+        self.OFFSET = self.robot_settings[f"{self.MOUNT.lower()}_pipette_offset"]
         self.MAX_VOLUME = self._find_max_volume()
 
         # dynamic attributes
@@ -41,7 +41,7 @@ class Pipette:
         # intialize logger
         self.logger = Logger(
             name="protocol",
-            file_path=f'{self.settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/{self.settings["META_DATA_FOLDER"]}',
+            file_path=f'{self.file_settings["output_folder"]}/{self.file_settings["exp_tag"]}/{self.file_settings["meta_data_folder"]}',
         )
     
     def home(self):

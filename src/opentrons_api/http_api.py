@@ -6,15 +6,15 @@ import json
 import os
 
 ## Custom code
-from opentrons_api.load_save_functions import load_settings
 from opentrons_api.logger import Logger
 
 
 class HttpAPI:
     def __init__(self, settings: dict):
-        self.settings = settings
-        self.ROBOT_IP_ADDRESS = self.settings["ROBOT_IP"]
-        self.LABWARE_DEFINITIONS_FOLDER = self.settings["CUSTOM_LABWARE_FOLDER"]
+        self.robot_settings = settings["robot_settings"]
+        self.file_settings = settings["file_settings"]
+        self.ROBOT_IP_ADDRESS = self.robot_settings["robot_ip"]
+        self.LABWARE_DEFINITIONS_FOLDER = self.file_settings["custom_labware_folder"]
         self.HEADERS = {"opentrons-version": "3"}
         self.PROTOCOL_ID = None
         self.RUN_ID = None
@@ -23,7 +23,7 @@ class HttpAPI:
         # --- Initialize logger ---
         self.logger = Logger(
             name="protocol",
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}",
+            file_path=f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}",
         )
 
         # --- Initialize robot session ---

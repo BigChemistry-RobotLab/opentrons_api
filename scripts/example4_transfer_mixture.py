@@ -4,7 +4,7 @@ from opentrons_api.utils import get_well_ids_compounds
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings['EXP_TAG'] = "example4"
+settings["file_settings"]["exp_tag"] = "example4_transfer_mixture"
 
 # initialise platform
 config = Config(settings=settings)

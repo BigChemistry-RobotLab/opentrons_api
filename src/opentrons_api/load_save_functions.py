@@ -20,8 +20,9 @@ def save_settings(settings, file_path: str = None):
 
     :param settings: Settings to save
     """
+    file_settings = settings["file_settings"]
     if file_path is None:
-        file_path = f"{settings['OUTPUT_FOLDER']}/{settings['EXP_TAG']}/{settings['META_DATA_FOLDER']}/settings.json"
+        file_path = f"{file_settings['output_folder']}/{file_settings['exp_tag']}/{file_settings['meta_data_folder']}/settings.json"
     with open(file_path, "w") as file:
         json.dump(settings, file, indent=4)
 

@@ -23,10 +23,10 @@ class Formulater:
         self.left_pipette = left_pipette
         self.right_pipette = right_pipette
         self.containers = containers
-        self.settings = settings
+        self.file_settings = settings["file_settings"]
         self.logger = Logger(
             name="protocol",
-            file_path=f'{settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/{self.settings["META_DATA_FOLDER"]}',
+            file_path=f'{self.file_settings["output_folder"]}/{self.file_settings["exp_tag"]}/{self.file_settings["meta_data_folder"]}',
         )
 
     def fill_plate(
@@ -294,12 +294,11 @@ class Formulater:
         mix_repeats: int = None,
     ):
         if stock_info is None:
-            stock_info = pd.read_csv(self.settings["STOCK_INFO_FILEPATH"])
-            stock_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/stock_info.csv")
+            stock_info = pd.read_csv(self.file_settings["STOCK_INFO_FILEPATH"])
+            stock_info.to_csv(f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}/stock_info.csv")
         if formulation_info is None:
-            formulation_info = pd.read_csv(self.settings["FORMULATION_INFO_FILEPATH"])
-            formulation_info.to_csv(f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/formulation_info.csv")
-
+            formulation_info = pd.read_csv(self.file_settings["FORMULATION_INFO_FILEPATH"])
+            formulation_info.to_csv(f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}/formulation_info.csv")
 
         stock_ids = [col for col in formulation_info.columns if 'id' not in col.lower()]
 

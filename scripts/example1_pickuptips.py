@@ -3,7 +3,7 @@ from opentrons_api.config import Config
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings['EXP_TAG'] = "example1"
+settings["file_settings"]["exp_tag"] = "example1_pickuptips"
 
 # initialise platform
 config = Config(settings=settings)

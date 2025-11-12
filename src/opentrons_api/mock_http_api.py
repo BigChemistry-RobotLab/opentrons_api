@@ -19,8 +19,10 @@ class MockHttpAPI:
 
     def __init__(self, settings: dict):
         self.settings = settings
+        self.file_settings = settings["file_settings"]
         self.ROBOT_IP_ADDRESS = "127.0.0.1"  # Mock IP
-        self.LABWARE_DEFINITIONS_FOLDER = self.settings.get("CUSTOM_LABWARE_FOLDER", "config/custom_labware")
+        self.LABWARE_DEFINITIONS_FOLDER = self.file_settings["custom_labware_folder"]
+
         self.HEADERS = {"opentrons-version": "3"}
         self.PROTOCOL_ID = str(uuid.uuid4())  # Generate mock protocol ID
         self.RUN_ID = str(uuid.uuid4())  # Generate mock run ID
@@ -33,7 +35,7 @@ class MockHttpAPI:
         # --- Initialize logger ---
         self.logger = Logger(
             name="protocol",
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}",
+            file_path=f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}",
         )
 
         # --- Mock initialization ---
@@ -252,24 +254,4 @@ class MockHttpAPI:
 
 
 if __name__ == "__main__":
-    # Example usage
-    test_settings = {
-        "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
-        "OUTPUT_FOLDER": "output",
-        "EXP_TAG": "test_experiment"
-    }
-    
-    mock_api = MockHttpAPI(test_settings)
-    
-    # Test loading a pipette
-    pipette_id = mock_api.load_pipette("p300_single_gen2", "left")
-    print(f"Loaded pipette with ID: {pipette_id}")
-    
-    # Test loading labware
-    labware_info = mock_api.load_labware(
-        "test_plate", 
-        "greinerblackwalls_96_wellplate_392ul", 
-        1, 
-        custom_labware=True
-    )
-    print(f"Loaded labware with info: {labware_info}")
+    pass

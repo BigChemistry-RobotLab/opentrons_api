@@ -1,6 +1,3 @@
-#TODO
-# [DONE] - empty plate -> 96 containers (automatic well expansion implemented)
-
 # Imports
 
 ## Packages
@@ -54,24 +51,27 @@ class Config:
             - Saves initial layout CSV in output folder.
         """
         self.settings = settings
-        
+        self.file_settings = settings["file_settings"]
+        self.robot_settings = settings["robot_settings"]
+        self.general_settings = settings["general_settings"]
+
         # Initialize logger first, before loading config
         self.logger = Logger(
             name="protocol",
-            file_path=f"{self.settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}",
+            file_path=f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}",
         )
         
-        if self.settings["SIMULATE"]:
+        if self.general_settings["simulate"]:
             self.http_api = MockHttpAPI(settings=settings)
         else:
             self.http_api = HttpAPI(settings=settings)
 
-        self.CUSTOM_LABWARE_FOLDER = self.settings["CUSTOM_LABWARE_FOLDER"]
-        self.ROBOT_TYPE = self.settings["ROBOT_TYPE"]
-        self.CONFIG_FILEPATH = self.settings["CONFIG_FILEPATH"]
+        self.CUSTOM_LABWARE_FOLDER = self.file_settings["custom_labware_folder"]
+        self.ROBOT_TYPE = self.robot_settings["robot_type"]
+        self.CONFIG_FILEPATH = self.file_settings["config_filepath"]
         self.LAYOUT = self._load_config_file()
-        self.RIGHT_PIPETTE_NAME = self.settings["RIGHT_PIPETTE_NAME"]
-        self.LEFT_PIPETTE_NAME = self.settings["LEFT_PIPETTE_NAME"]
+        self.RIGHT_PIPETTE_NAME = self.robot_settings["right_pipette_name"]
+        self.LEFT_PIPETTE_NAME = self.robot_settings["left_pipette_name"]
         self.right_pipette_id = None
         self.left_pipette_id = None
         self.LEFT_PIPETTE = None
@@ -84,7 +84,7 @@ class Config:
         
         # save config file in output folder (only if layout loaded successfully)
         if self.LAYOUT is not None:
-            self.LAYOUT.to_csv(f"{settings['OUTPUT_FOLDER']}/{self.settings['EXP_TAG']}/{self.settings['META_DATA_FOLDER']}/layout_initial.csv", index=False)
+            self.LAYOUT.to_csv(f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}/layout_initial.csv", index=False)
     
     def load_all(self):
         labware = self.load_labware()
@@ -289,7 +289,7 @@ class Config:
         # build container dataframe (optional save point if needed)
         df = pd.DataFrame(data)
 
-        out_folder = f'{self.settings["OUTPUT_FOLDER"]}/{self.settings["EXP_TAG"]}/{self.settings["META_DATA_FOLDER"]}'
+        out_folder = f'{self.file_settings["output_folder"]}/{self.file_settings["exp_tag"]}/{self.file_settings["meta_data_folder"]}'
         os.makedirs(out_folder, exist_ok=True)
 
         if self.LAYOUT is None:

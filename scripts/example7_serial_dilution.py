@@ -4,7 +4,7 @@ from opentrons_api.formulater import Formulater
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings['EXP_TAG'] = "example7"
+settings["file_settings"]["exp_tag"] = "example7_serial_dilution"
 
 # initialise platform
 config = Config(settings=settings)

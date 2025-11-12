@@ -1,26 +1,32 @@
 {
-    "ROBOT_IP": "169.254.246.22",
-    "ROBOT_TYPE": "OT2",
-    "LEFT_PIPETTE_NAME": "p20_single_gen2",
-    "RIGHT_PIPETTE_NAME": "p300_single_gen2",
-    "LEFT_PIPETTE_OFFSET": {
-        "x": 0,
-        "y": 0.9,
-        "z": 0
+    "general_settings": {
+        "simulate": true
     },
-    "RIGHT_PIPETTE_OFFSET": {
-        "x": 0,
-        "y": 1,
-        "z": 0
+    "robot_settings": {
+        "robot_ip": "169.254.164.30",
+        "robot_type": "OT2",
+        "left_pipette_name": "p20_single_gen2",
+        "right_pipette_name": "p1000_single_gen2",
+        "left_pipette_offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+        },
+        "right_pipette_offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+        },
+        "well_depth_mm": 0.8
     },
-    "WELL_DEPTH_MM": 0.8,
-    "CONFIG_FILEPATH": "config/layouts/layout_example.csv",
-    "OUTPUT_FOLDER": "output",
-    "EXP_TAG": "example",
-    "META_DATA_FOLDER": "meta_data",
-    "CONTAINER_DATA_FOLDER": "container_data",
-    "CUSTOM_LABWARE_FOLDER": "config/custom_labware",
-    "STOCK_INFO_FILEPATH": "config/formulation_csv/stock_info_example.csv",
-    "FORMULATION_INFO_FILEPATH": "config/formulation_csv/formulation_info_example.csv",
-    "SIMULATE": false
+    "file_settings": {
+        "exp_tag": "example",
+        "output_folder": "output",
+        "meta_data_folder": "meta_data",
+        "container_data_folder": "container_data",
+        "config_filepath": "config/layouts/layout.csv",
+        "custom_labware_folder": "config/custom_labware",
+        "stock_info_filepath": "config/formulation_csv/stock_info_example.csv",
+        "formulation_info_filepath": "config/formulation_csv/formulation_info_example.csv"
+    }
 }
