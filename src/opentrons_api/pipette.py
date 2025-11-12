@@ -402,12 +402,12 @@ class Pipette:
             f"Air gap of {air_volume} uL performed in {self.MOUNT} pipette."
         )
 
-    def remove_air_gap(self):
+    def remove_air_gap(self, container: Container = None):
         if not self.has_tip:
             self.logger.error("No tip attached to remove air_gap!")
             return
         
-        else:
+        if container == None:
             if self.last_destination is not None:
                 container = self.last_destination
             elif self.last_source is not None:
@@ -431,7 +431,7 @@ class Pipette:
             log=False,
             update_info=False,
         )
-        self.logger.info(f"Air gap of {self.air_gap_volume} uL removed in {self.MOUNT} pipette.")
+        self.logger.info(f"Air gap of {self.air_gap_volume} uL removed in {self.MOUNT} pipette (well ID: {container.WELL_ID}).")
         self.air_gap_volume = 0
 
     def __str__(self):
