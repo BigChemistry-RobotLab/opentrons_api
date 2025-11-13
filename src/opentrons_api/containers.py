@@ -47,6 +47,7 @@ class Container:
         self.volume_mL = self.INITIAL_VOLUME_ML
         self.height_mm = self.INITIAL_HEIGHT_MM
         self.content = content
+        self.sample_id = None
 
         # Create logger for container
 
