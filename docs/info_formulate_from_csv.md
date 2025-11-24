@@ -9,8 +9,10 @@ This is the formulation information how much of each stock should go to a partic
 You could add these csv filepaths in `settings.json`:
 ```json
 {
-    "STOCK_INFO_FILEPATH": "config/stock_info_example.csv",
-    "FORMULATION_INFO_FILEPATH": "config/formulation_info_example.csv"
+    "file_settings": {
+        "stock_info_filepath": "config/formulation_csv/stock_info_example.csv",
+        "formulation_info_filepath": "config/formulation_csv/formulation_info_example.csv"
+    }
 }
 ```
 Alternatively, you could load in the csv files with pandas and pass it as arguments.
@@ -24,7 +26,7 @@ from opentrons_api.formulater import Formulater
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings['EXP_TAG'] = "example8"
+settings['file_settings']['exp_tag'] = "example8"
 
 # initialise platform
 config = Config(settings=settings)
