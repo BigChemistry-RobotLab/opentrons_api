@@ -220,6 +220,7 @@ class Formulater:
         n_dil: int = 8,
         dilution_factor: int = 2,
         mix_repeat=5,
+        drop_right_tip_only: bool = False,
     ) -> None:
         """
         Perform a serial dilution in a row of wells.
@@ -265,7 +266,10 @@ class Formulater:
                 destination=self.containers[f"{row_id}{i+2}"],
                 drop_tip=False,
             )
-        self.drop_tips_pipettes()
+        if drop_right_tip_only:
+            self.right_pipette.drop_tip()
+        else:
+            self.drop_tips_pipettes()
 
         # Add stock solution to first well
         self.complex_transfer(
@@ -284,7 +288,10 @@ class Formulater:
                 mix_repeat=mix_repeat,
             )
 
-        self.drop_tips_pipettes()
+        if drop_right_tip_only:
+            self.right_pipette.drop_tip()
+        else:
+            self.drop_tips_pipettes()
         self.logger.info("End of serial dilution.\n")
 
     def formulate_from_csv(
