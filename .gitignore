@@ -2,6 +2,7 @@
 playbook.ipynb
 config/settings.json
 config/layouts/layout.csv
+scripts/test.py
 
 # ignore all entries inside examples (files and subdirectories)
 examples/test.py

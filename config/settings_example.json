@@ -6,7 +6,7 @@
         "robot_ip": "169.254.164.30",
         "robot_type": "OT2",
         "left_pipette_name": "p20_single_gen2",
-        "right_pipette_name": "p1000_single_gen2",
+        "right_pipette_name": "p300_single_gen2",
         "left_pipette_offset": {
             "x": 0,
             "y": 0,
@@ -24,7 +24,7 @@
         "output_folder": "output",
         "meta_data_folder": "meta_data",
         "container_data_folder": "container_data",
-        "config_filepath": "config/layouts/layout.csv",
+        "config_filepath": "config/layouts/layout_example.csv",
         "custom_labware_folder": "config/custom_labware",
         "stock_info_filepath": "config/formulation_csv/stock_info_example.csv",
         "formulation_info_filepath": "config/formulation_csv/formulation_info_example.csv"
