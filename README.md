@@ -47,28 +47,47 @@ To use this package, three things needs to be provided:
 2. layout file (csv)
 3. folder with all custom labware definitions (json)  
 #### Settings.json
-In this settings file (example can be found [here](config/settings_example.json)) we define general settings of the robotic platform as well as the certain paths for the import and export of data:
+In this settings file (example can be found [here](config/settings_example.json)) we define general settings of the robotic platform as well as the certain paths for the import and export of data. The settings are organized into three subsections:
+
+**General Settings:**
 ```json
-{
-    "ROBOT_IP": "169.254.xxx.xx",
-    "ROBOT_TYPE": "OT2",
-    "LEFT_PIPETTE_NAME": "p20_single_gen2",
-    "RIGHT_PIPETTE_NAME": "p300_single_gen2",
-    "LEFT_PIPETTE_OFFSET": {
+"general_settings": {
+    "simulate": true
+}
+```
+
+**Robot Settings:**
+```json
+"robot_settings": {
+    "robot_ip": "169.254.xxx.xx",
+    "robot_type": "OT2",
+    "left_pipette_name": "p20_single_gen2",
+    "right_pipette_name": "p300_single_gen2",
+    "left_pipette_offset": {
         "x": 0,
         "y": 0,
         "z": 0
     },
-    "RIGHT_PIPETTE_OFFSET": {
+    "right_pipette_offset": {
         "x": 0,
         "y": 0,
         "z": 0
     },
-    "CONFIG_FILEPATH": "config/layout_example.csv",
-    "OUTPUT_FOLDER": "data",
-    "EXP_TAG": "example",
-    "SIMULATE": false,
-    "CUSTOM_LABWARE_FOLDER": "config/custom_labware"
+    "well_depth_mm": 0.8
+}
+```
+
+**File Settings:**
+```json
+"file_settings": {
+    "exp_tag": "example",
+    "output_folder": "output",
+    "meta_data_folder": "meta_data",
+    "container_data_folder": "container_data",
+    "config_filepath": "config/layouts/layout_example.csv",
+    "custom_labware_folder": "config/custom_labware",
+    "stock_info_filepath": "config/formulation_csv/stock_info_example.csv",
+    "formulation_info_filepath": "config/formulation_csv/formulation_info_example.csv"
 }
 ```
 #### Layout.csv
@@ -81,13 +100,15 @@ You can check a complete example layout file [here](config/layout_example.csv). 
 - Mixtures are possible in containers. Compound 1 corresponds to concentration 1 and etc. If container only contains water compound1 = 'water' and concentration = 'pure' (see example).
     
 #### Folder with custom labware definitions
-This folder must contain all custom labware definitions (json files, can be created [here](https://labware.opentrons.com/#/create)). The path to this folder is defined in the `settings.json` file.
+This folder must contain all custom labware definitions (json files, can be created [here](https://labware.opentrons.com/#/create)). The path to this folder is defined in the `settings.json` file under `file_settings.custom_labware_folder`.
 
 ### Simulate protocol
 It is a good idea to simulate your protocol first to check for any obvious errors. This is easy to do, you just have to set the simulate variable to true in `settings.json`:
 ```json
 {
-    "SIMULATE": true
+    "general_settings": {
+        "simulate": true
+    }
 }
 ```
 ### Initialise the platform
@@ -123,7 +144,7 @@ config.save_layout_final()
 save_settings(settings)
 ```
 ### Output
-In your specified output folder ('OUTPUT_FOLDER' in `settings.json`), you can find a folder with your specified experimental tag ('EXP_TAG' in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.
+In your specified output folder (`file_settings.output_folder` in `settings.json`), you can find a folder with your specified experimental tag (`file_settings.exp_tag` in `settings.json`). In here you can find two folders: `container_data` and `meta_data`. In `container data`, you can find the log file of each container. If you make module from this package, it could be usefull to store here measurement data (like pictures, spectra, etc) and key it with the well_id and labware name. In `meta_data` you can find the protocol log file, settings used in that experiment, the intitial layout file and the final layout file.
 
 ### Formulate from a csv file
 See the guide for this [here](docs/info_formulate_from_csv.md).
