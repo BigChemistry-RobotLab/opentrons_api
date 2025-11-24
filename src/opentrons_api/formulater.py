@@ -294,10 +294,10 @@ class Formulater:
         mix_repeats: int = None,
     ):
         if stock_info is None:
-            stock_info = pd.read_csv(self.file_settings["STOCK_INFO_FILEPATH"])
+            stock_info = pd.read_csv(self.file_settings["stock_info_filepath"])
             stock_info.to_csv(f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}/stock_info.csv")
         if formulation_info is None:
-            formulation_info = pd.read_csv(self.file_settings["FORMULATION_INFO_FILEPATH"])
+            formulation_info = pd.read_csv(self.file_settings["formulation_info_filepath"])
             formulation_info.to_csv(f"{self.file_settings['output_folder']}/{self.file_settings['exp_tag']}/{self.file_settings['meta_data_folder']}/formulation_info.csv")
 
         stock_ids = [col for col in formulation_info.columns if 'id' not in col.lower()]

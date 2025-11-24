@@ -9,29 +9,29 @@ import os
 from pathlib import Path
 
 # List of examples to run 
-EXAMPLES = [
-    "example1_pickuptips.py",
-    "example2_aspirate_dispense_mix.py",
-    "example3_transfer.py",
-    "example4_transfer_mixture.py",
-    "example5_complex_transfer.py",
-    "example6_fill_plate.py",
-    "example7_serial_dilution.py",
-    "example8_formulate_from_csv.py",
-    "example9_multi_dilutions.py",
+TESTS = [
+    "test_pickuptips.py",
+    "test_aspirate_dispense_mix.py",
+    "test_transfer.py",
+    "test_transfer_mixture.py",
+    "test_complex_transfer.py",
+    "test_fill_plate.py",
+    "test_serial_dilution.py",
+    "test_formulate_from_csv.py",
+    "test_multi_dilutions.py",
 ]
 
 
-def run_example(example_name):
+def run_test(test_name):
     """Run a single example and return success status."""
-    example_path = Path("examples") / example_name
+    test_path = Path("scripts") / test_name
     
-    if not example_path.exists():
-        return False, f"File not found: {example_path}"
+    if not test_path.exists():
+        return False, f"File not found: {test_path}"
     
     try:
         result = subprocess.run(
-            [sys.executable, str(example_path)],
+            [sys.executable, str(test_path)],
             capture_output=True,
             text=True
         )
@@ -47,17 +47,17 @@ def run_example(example_name):
 
 def main():
     print("=" * 80)
-    print("Running All Examples")
+    print("Running All Tests")
     print("=" * 80)
     
     results = {}
     passed = 0
     failed = 0
     
-    for i, example in enumerate(EXAMPLES, 1):
-        print(f"[{i}/{len(EXAMPLES)}] Running {example}...", end=" ")
-        success, message = run_example(example)
-        results[example] = (success, message)
+    for i, test in enumerate(TESTS, 1):
+        print(f"[{i}/{len(TESTS)}] Running {test}...", end=" ")
+        success, message = run_test(test)
+        results[test] = (success, message)
         
         if success:
             print("✓ PASSED")
@@ -71,15 +71,15 @@ def main():
     print("\n" + "=" * 80)
     print("Summary")
     print("=" * 80)
-    print(f"Total: {len(EXAMPLES)} examples")
+    print(f"Total: {len(TESTS)} tests")
     print(f"Passed: {passed} ✓")
     print(f"Failed: {failed} ✗")
     
     if failed > 0:
-        print("\nFailed examples:")
-        for example, (success, message) in results.items():
+        print("\nFailed tests:")
+        for test, (success, message) in results.items():
             if not success:
-                print(f"  - {example}: {message}")
+                print(f"  - {test}: {message}")
     
     print("=" * 80)
     

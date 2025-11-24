@@ -12,7 +12,7 @@ from opentrons_api.formulater import Formulater
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings["file_settings"]["exp_tag"] = "example9_multi_dilutions"
+settings["file_settings"]["exp_tag"] = "test_multi_dilutions"
 
 # import dilution rounds
 dilution_info_dir = "config/formulation_csv_multi"

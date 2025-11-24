@@ -1,10 +1,9 @@
 from opentrons_api.load_save_functions import load_settings, save_settings
 from opentrons_api.config import Config
-from opentrons_api.utils import get_well_ids_compounds
 
 # import settings and set exp tag 
 settings = load_settings(file_path="config/settings.json")
-settings["file_settings"]["exp_tag"] = "example4_transfer_mixture"
+settings["file_settings"]["exp_tag"] = "test_aspirate_dispense_mix"
 
 # initialise platform
 config = Config(settings=settings)
@@ -13,15 +12,12 @@ left_pipette, right_pipette, containers = config.load_all()
 # home robot
 config.home()
 
-# set compounds to transfer
-compounds = ["SDS", "CTAB", "C12E3"]
-
 # protocol
-for compound in compounds:
-    well_id_compound = get_well_ids_compounds(containers=containers, compound=compound)[0]
-    right_pipette.pick_up_tip()
-    right_pipette.transfer(volume=100, source=containers[well_id_compound], destination=containers["6A1"])
-    right_pipette.drop_tip()
+right_pipette.pick_up_tip()
+right_pipette.aspirate(volume=100, source=containers["2A3"], touch_tip=True)
+right_pipette.mixing(container=containers["2A3"], volume_mix=50, repeat=3)
+right_pipette.dispense(volume=100, destination=containers["6A1"], touch_tip=True, blow_out=True)
+right_pipette.drop_tip()
 
 # save meta data
 config.save_layout_final()
