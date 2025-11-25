@@ -199,7 +199,7 @@ class Formulater:
 
         # Optional mixing step
         if mix_repeat:
-            self.complex_mixing(container=destination, mix_repeats=mix_repeat)
+            self.complex_mixing(container=destination, mix_repeats=mix_repeat, drop_tip=drop_tip)
 
         # Drop tip if requested
         if drop_tip:
@@ -276,6 +276,7 @@ class Formulater:
             volume=well_volume + volume_stock,
             source=self.containers[stock_id],
             destination=self.containers[f"{row_id}1"],
+            drop_tip=False,
         )
 
         # Perform serial dilution transfers
