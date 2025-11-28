@@ -208,7 +208,8 @@ class Formulater:
     def drop_tips_pipettes(self):
         if self.left_pipette.has_tip:
             self.left_pipette.drop_tip()
-        elif self.right_pipette.has_tip:
+
+        if self.right_pipette.has_tip:
             self.right_pipette.drop_tip()
 
     def serial_dilution(

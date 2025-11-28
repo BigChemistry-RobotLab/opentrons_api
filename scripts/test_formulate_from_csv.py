@@ -16,7 +16,7 @@ formulator = Formulater(settings=settings, left_pipette=left_pipette, right_pipe
 config.home()
 
 # protocol
-formulator.formulate_from_csv()
+formulator.formulate_from_csv(mix_repeats=1)
 
 # save metadata
 config.save_layout_final()
