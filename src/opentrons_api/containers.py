@@ -104,9 +104,9 @@ class Container:
         ) and not self._check_if_container_is_empty(source.content):
             self.content = source.content
 
-        # case 3: container contains water and formulation is added from source
+        # case 3: container contains solvent and formulation is added from source
         elif (
-            self._check_water_in_content(self.content)
+            self._check_solvent_in_content(self.content)
             and self._check_formulation_in_content(source.content)
         ):
             new_content = {}
@@ -116,10 +116,10 @@ class Container:
                 new_content[compound] = c_compound
             self.content = new_content
 
-        # case 4: container contains formulation and water is added from source
+        # case 4: container contains formulation and solvent is added from source
         elif (
             self._check_formulation_in_content(self.content)
-            and self._check_water_in_content(source.content)
+            and self._check_solvent_in_content(source.content)
         ):
             # Dilute all compounds in self.content according to new total volume
             new_content = {}
@@ -178,6 +178,19 @@ class Container:
             )
         return contains_water
 
+    def _check_solvent_in_content(self, content: dict):
+        # in content we have compound and concentrations. If concentration is 'pure', and len of content is 1, then it is solvent.
+        contains_solvent = "pure" in list(content.values())
+        if len(content.keys()) > 1 and contains_solvent:
+            self.container_logger.warning(
+                "Found content with solvent and more compounds. Something went wrong here."
+            )
+        if len(content.keys()) == 0:
+            self.container_logger.warning(
+                "Found content with length 0. Something went wrong here."
+            )
+        return contains_solvent
+
     def _check_if_container_is_empty(self, content: dict):
         is_empty = "empty" in list(content.keys())
         if len(content.keys()) > 1 and is_empty:
@@ -192,7 +205,7 @@ class Container:
     
     def _check_formulation_in_content(self, content: dict):
         contains_formulation = False
-        if not self._check_water_in_content(content=content) and not self._check_if_container_is_empty(content=content):
+        if not self._check_solvent_in_content(content=content) and not self._check_if_container_is_empty(content=content):
             contains_formulation = True
         return contains_formulation
     
