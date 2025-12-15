@@ -94,7 +94,6 @@ class Pipette:
     def return_tip(self, well: str = None):
         '''
         Returns the tip to the tip rack.
-
         '''
 
         if not self.has_tip:

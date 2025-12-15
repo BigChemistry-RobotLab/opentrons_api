@@ -270,7 +270,6 @@ class Config:
         Notes:
             - Dynamically adds compound and concentration columns to match maximum compounds.
             - Writes numeric concentrations as floats and missing values as NaN.
-            - Vibe coded
         """
         # collect summary info and determine max number of compounds across containers
         data = []
@@ -356,6 +355,8 @@ class Config:
             filepath = f'{out_folder}/layout_final.csv'
         updated.to_csv(filepath, index=False)
         self.logger.info("Saved final layout to a csv file.")
+        final_layout = updated
+        return final_layout
 
     def log_protocol_summary(self):
         """

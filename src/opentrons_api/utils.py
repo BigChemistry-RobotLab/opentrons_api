@@ -138,7 +138,7 @@ def stockid2wellid(containers: Dict[str, Container], stock_id: str, stock_info: 
         stock_id: Stock ID
     """
     compound, concentration = stock_info.loc[
-        stock_info["ID"] == stock_id, ["compound", "concentration"]
+        stock_info["stock ID"] == stock_id, ["compound", "concentration"]
     ].iloc[0]
     stock_well_id = get_well_id_compound_concentration(
         containers=containers,

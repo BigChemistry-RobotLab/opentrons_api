@@ -319,7 +319,7 @@ class Formulater:
 
             else:
                 compound, concentration = stock_info.loc[
-                    stock_info["ID"] == stock_id, ["compound", "concentration"]
+                    stock_info["stock ID"] == stock_id, ["compound", "concentration"]
                 ].iloc[0]
                 stock_well_id = get_well_id_compound_concentration(
                     containers=self.containers,
