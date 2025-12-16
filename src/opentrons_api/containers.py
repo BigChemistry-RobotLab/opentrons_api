@@ -230,7 +230,7 @@ class Container:
         """
 
 
-class Eppendorf(Container):
+class SmallEppendorf(Container):
     """
     Container class for 1.5 mL eppendorf
     Accurate to 0.2 mL
@@ -264,6 +264,66 @@ class Eppendorf(Container):
             )
         )
         GENERAL_OFFSET = 3.5  # due to dead volume
+        if volume_mL < VOLUME_CONE_ML:
+            self.height_mm = (
+                1e3
+                * 12
+                * volume_mL
+                / (
+                    np.pi
+                    * (
+                        self.INNER_DIAMETER_MM**2
+                        + self.INNER_DIAMETER_MM * INNER_DIAMETER_CONE_MM
+                        + INNER_DIAMETER_CONE_MM**2
+                    )
+                )
+                - GENERAL_OFFSET
+            )
+        else:
+            self.height_mm = (
+                1e3
+                * (volume_mL - VOLUME_CONE_ML)
+                / (np.pi * (self.INNER_DIAMETER_MM / 2) ** 2)
+                + HEIGHT_CONE_MM
+                - GENERAL_OFFSET
+            )
+        self.height_mm = max(self.height_mm, 0)
+        return self.height_mm
+
+class BigEppendorf(Container):
+    """
+    Container class for 5 mL eppendorf
+    Accurate to 0.5 mL
+    """
+
+    def __init__(
+        self, labware_info: dict, well: str, settings, initial_volume_mL: float, content: dict
+    ):
+        super().__init__(
+            labware_info,
+            well,
+            settings,
+            initial_volume_mL,
+            content,
+            inner_diameter_mm=13,
+        )
+        self.CONTAINER_TYPE = "Eppendorf 5 mL"
+
+    def update_liquid_height(self, volume_mL):
+        HEIGHT_CONE_MM = 23.0  # cone part of eppendorf tube of 5 mL
+        INNER_DIAMETER_CONE_MM = 2  # inner diameter of the truncated cone part of eppendorf tube of 5 mL
+        VOLUME_CONE_ML = (
+            1e-3
+            * (1 / 12)
+            * np.pi
+            * HEIGHT_CONE_MM
+            * (
+                self.INNER_DIAMETER_MM**2
+                + self.INNER_DIAMETER_MM * INNER_DIAMETER_CONE_MM
+                + INNER_DIAMETER_CONE_MM**2
+            )
+        )
+        GENERAL_OFFSET = 7.0  # due to dead volume
         if volume_mL < VOLUME_CONE_ML:
             self.height_mm = (
                 1e3

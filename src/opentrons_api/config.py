@@ -524,8 +524,10 @@ class Config:
             return GlassVial
         elif "tube rack 50 mL" in labware_name:
             return FalconTube50
-        elif "eppendorf rack" in labware_name:
-            return Eppendorf
+        elif "small eppendorf rack" in labware_name:
+            return SmallEppendorf
+        elif "big eppendorf rack" in labware_name:
+            return BigEppendorf
         elif "plate" in labware_name:
             return PlateWell
         else:
