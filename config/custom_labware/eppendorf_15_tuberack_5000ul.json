@@ -1,0 +1,224 @@
+{
+    "ordering": [
+        [
+            "A1",
+            "B1",
+            "C1"
+        ],
+        [
+            "A2",
+            "B2",
+            "C2"
+        ],
+        [
+            "A3",
+            "B3",
+            "C3"
+        ],
+        [
+            "A4",
+            "B4",
+            "C4"
+        ],
+        [
+            "A5",
+            "B5",
+            "C5"
+        ]
+    ],
+    "brand": {
+        "brand": "eppendorf",
+        "brandId": []
+    },
+    "metadata": {
+        "displayName": "eppendorf 15 Tube Rack with sarstedt 5 mL",
+        "displayCategory": "tubeRack",
+        "displayVolumeUnits": "µL",
+        "tags": []
+    },
+    "dimensions": {
+        "xDimension": 127.76,
+        "yDimension": 85.48,
+        "zDimension": 120.5
+    },
+    "wells": {
+        "A1": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 11.5,
+            "y": 72.03,
+            "z": 63.9
+        },
+        "B1": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 11.5,
+            "y": 43.73,
+            "z": 63.9
+        },
+        "C1": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 11.5,
+            "y": 15.43,
+            "z": 63.9
+        },
+        "A2": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 37.02,
+            "y": 72.03,
+            "z": 63.9
+        },
+        "B2": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 37.02,
+            "y": 43.73,
+            "z": 63.9
+        },
+        "C2": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 37.02,
+            "y": 15.43,
+            "z": 63.9
+        },
+        "A3": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 62.54,
+            "y": 72.03,
+            "z": 63.9
+        },
+        "B3": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 62.54,
+            "y": 43.73,
+            "z": 63.9
+        },
+        "C3": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 62.54,
+            "y": 15.43,
+            "z": 63.9
+        },
+        "A4": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 88.06,
+            "y": 72.03,
+            "z": 63.9
+        },
+        "B4": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 88.06,
+            "y": 43.73,
+            "z": 63.9
+        },
+        "C4": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 88.06,
+            "y": 15.43,
+            "z": 63.9
+        },
+        "A5": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 113.58,
+            "y": 72.03,
+            "z": 63.9
+        },
+        "B5": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 113.58,
+            "y": 43.73,
+            "z": 63.9
+        },
+        "C5": {
+            "depth": 56.6,
+            "totalLiquidVolume": 5000,
+            "shape": "circular",
+            "diameter": 14.5,
+            "x": 113.58,
+            "y": 15.43,
+            "z": 63.9
+        }
+    },
+    "groups": [
+        {
+            "brand": {
+                "brand": "sarstedt"
+            },
+            "metadata": {
+                "wellBottomShape": "v",
+                "displayCategory": "tubeRack"
+            },
+            "wells": [
+                "A1",
+                "B1",
+                "C1",
+                "A2",
+                "B2",
+                "C2",
+                "A3",
+                "B3",
+                "C3",
+                "A4",
+                "B4",
+                "C4",
+                "A5",
+                "B5",
+                "C5"
+            ]
+        }
+    ],
+    "parameters": {
+        "format": "irregular",
+        "quirks": [],
+        "isTiprack": false,
+        "isMagneticModuleCompatible": false,
+        "loadName": "eppendorf_15_tuberack_5000ul"
+    },
+    "namespace": "custom_beta",
+    "version": 1,
+    "schemaVersion": 2,
+    "cornerOffsetFromSlot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    }
+}
