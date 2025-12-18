@@ -292,7 +292,7 @@ class Pipette:
             return
         
         if container.CONTAINER_TYPE != "Plate well":
-            percentage = 0.1
+            percentage = 0.075
             depth = (
                 percentage * container.DEPTH
             )
