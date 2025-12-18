@@ -299,7 +299,7 @@ class Pipette:
             initial_offset = self.OFFSET.copy()
             initial_offset["z"] -= percentage * container.DEPTH  
         else:
-            percentage = 0.25  # for plate wells, we use a larger percentage
+            percentage = 0.15  # for plate wells, we use a larger percentage
             depth = percentage * container.DEPTH
             initial_offset = self.OFFSET.copy()
             initial_offset["z"] -= percentage * container.DEPTH  
