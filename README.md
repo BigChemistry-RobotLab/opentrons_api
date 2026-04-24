@@ -151,3 +151,7 @@ See the guide for this [here](docs/info_formulate_from_csv.md).
 
 ## For devs
 You can implement extra functionalities yourself, and we can merge it later. During development, run [`run_all_examples.py`](scripts/run_all_examples.py) - first in simulation, last step on opentrons itself - as unit tests.
+
+## Notes
+- only circular containers allowed at the moment
+- no duplicate names for labware allowed. More specific, you can not make a custom labware with the same name as a standard opentrons labware
